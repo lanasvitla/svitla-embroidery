@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gallery — SVITLA Thread Painting Art</title>
+<meta name="description" content="Gallery of SVITLA thread painting art works. Sacred symbols, portraits, vedic series, Ukrainian series.">
+<link rel="icon" href="favicon.ico" type="image/x-icon">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg:       #faf8f5;
+  --bg2:      #f3efe9;
+  --linen:    #ede8df;
+  --red:      #c8282a;
+  --red-dark: #8b1010;
+  --red-soft: #e04040;
+  --text:     #2a2520;
+  --text-md:  #5a534a;
+  --text-lt:  #9a9088;
+  --border:   rgba(200,40,42,0.12);
+  --border-lt:rgba(42,37,32,0.08);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--red); border-radius: 2px; }
+
+/* NAV — same as index */
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 24px 64px;
+  background: rgba(250,248,245,0.94);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-lt);
+  transition: padding 0.3s;
+}
+.nav.scrolled { padding: 16px 64px; }
+.nav-logo-img { height: 44px; width: auto; display: block; }
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px; font-weight: 600; letter-spacing: 6px;
+  color: var(--red); text-decoration: none; line-height: 1;
+}
+.nav-logo span {
+  display: block; font-size: 10px; font-weight: 300;
+  letter-spacing: 4px; color: var(--text-md);
+  font-family: 'Inter', sans-serif;
+  text-transform: uppercase; margin-top: 2px;
+}
+.nav-center { display: flex; gap: 48px; list-style: none; }
+.nav-center a {
+  font-size: 11px; font-weight: 400; letter-spacing: 2px;
+  text-transform: uppercase; color: var(--text-md);
+  text-decoration: none; transition: color 0.25s;
+  position: relative; padding-bottom: 4px;
+}
+.nav-center a::after {
+  content: ''; position: absolute; bottom: 0; left: 0;
+  width: 0; height: 1px; background: var(--red);
+  transition: width 0.3s ease;
+}
+.nav-center a:hover,
+.nav-center a.active { color: var(--red); }
+.nav-center a.active::after,
+.nav-center a:hover::after { width: 100%; }
+.nav-right { display: flex; align-items: center; gap: 24px; }
+.nav-lang { display: flex; gap: 8px; }
+.nav-lang a {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text-lt); text-decoration: none;
+  transition: color 0.2s; padding: 4px 6px;
+}
+.nav-lang a.active, .nav-lang a:hover { color: var(--red); }
+.nav-instagram {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 11px; letter-spacing: 1px;
+  color: var(--text-md); text-decoration: none; transition: color 0.2s;
+}
+.nav-instagram:hover { color: var(--red); }
+.nav-instagram svg { width: 16px; height: 16px; }
+
+/* PAGE HEADER */
+.page-header {
+  padding: 160px 64px 60px;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border-lt);
+}
+.page-header-eyebrow {
+  font-size: 10px; letter-spacing: 5px; text-transform: uppercase;
+  color: var(--red); margin-bottom: 16px;
+}
+.page-header-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(56px, 8vw, 96px);
+  font-weight: 300; letter-spacing: 6px; line-height: 1;
+  color: var(--text);
+}
+.page-header-sub {
+  font-size: 15px; color: var(--text-lt); margin-top: 16px;
+  letter-spacing: 1px;
+}
+
+/* FILTER TABS */
+.filter-bar {
+  padding: 32px 64px;
+  display: flex; gap: 8px; flex-wrap: wrap;
+  border-bottom: 1px solid var(--border-lt);
+  background: var(--bg2);
+  position: sticky; top: 73px; z-index: 100;
+  backdrop-filter: blur(8px);
+}
+
+.filter-btn {
+  padding: 8px 20px; border: 1px solid var(--border-lt);
+  background: transparent; cursor: pointer;
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text-md); font-family: 'Inter', sans-serif;
+  transition: all 0.25s;
+}
+.filter-btn:hover { border-color: var(--red); color: var(--red); }
+.filter-btn.active {
+  background: var(--red); border-color: var(--red);
+  color: #faf8f5;
+}
+
+/* GALLERY GRID */
+.gallery-main {
+  padding: 60px 64px 100px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+/* Work card */
+.work-card {
+  background: var(--linen);
+  overflow: hidden; cursor: pointer;
+  text-decoration: none; color: inherit;
+  display: block;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s;
+  opacity: 0; transform: translateY(24px);
+  animation: cardIn 0.6s ease forwards;
+}
+
+.work-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 48px rgba(42,37,32,0.1);
+}
+
+@keyframes cardIn {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Staggered delays */
+.work-card:nth-child(1)  { animation-delay: 0.05s; }
+.work-card:nth-child(2)  { animation-delay: 0.10s; }
+.work-card:nth-child(3)  { animation-delay: 0.15s; }
+.work-card:nth-child(4)  { animation-delay: 0.20s; }
+.work-card:nth-child(5)  { animation-delay: 0.25s; }
+.work-card:nth-child(6)  { animation-delay: 0.30s; }
+.work-card:nth-child(7)  { animation-delay: 0.35s; }
+.work-card:nth-child(8)  { animation-delay: 0.40s; }
+.work-card:nth-child(9)  { animation-delay: 0.45s; }
+.work-card:nth-child(10) { animation-delay: 0.50s; }
+.work-card:nth-child(11) { animation-delay: 0.55s; }
+.work-card:nth-child(12) { animation-delay: 0.60s; }
+.work-card:nth-child(n+13) { animation-delay: 0.65s; }
+
+.card-img-wrap { overflow: hidden; position: relative; padding-bottom: 100%; /* square 1:1 */ }
+
+.card-img {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  object-fit: cover; display: block;
+  background: linear-gradient(135deg, var(--linen), var(--bg2));
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.work-card:hover .card-img { transform: scale(1.05); }
+
+/* placeholder emoji */
+.card-placeholder {
+  position: absolute; top: 0; left: 0;
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 52px; opacity: 0.12;
+  background: linear-gradient(135deg, var(--linen), var(--bg2));
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.work-card:hover .card-placeholder { transform: scale(1.05); }
+
+/* Shop badge */
+.card-badge {
+  position: absolute; top: 12px; right: 12px;
+  background: var(--red); color: #faf8f5;
+  font-size: 9px; letter-spacing: 2px; text-transform: uppercase;
+  padding: 4px 10px;
+}
+
+.card-info {
+  padding: 14px 16px 18px;
+  border-top: 1px solid var(--border-lt);
+}
+.card-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; font-weight: 400; color: var(--text);
+  margin-bottom: 4px; line-height: 1.2;
+}
+.card-meta {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.card-series {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text-lt);
+}
+.card-arrow {
+  font-size: 14px; color: var(--text-lt);
+  transition: transform 0.25s, color 0.25s;
+}
+.work-card:hover .card-arrow {
+  transform: translateX(4px); color: var(--red);
+}
+
+/* 25 YEARS AGO SECTION */
+.series-special {
+  padding: 80px 64px 100px;
+  background: var(--bg2);
+  border-top: 3px solid var(--border);
+}
+.series-special-header {
+  text-align: center; margin-bottom: 48px;
+}
+.series-special-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 600; letter-spacing: 2px;
+  color: var(--text); margin-bottom: 8px;
+}
+.series-special-sub {
+  font-size: 13px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text-lt);
+}
+.series-special-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; max-width: 900px; margin: 0 auto;
+}
+.series-special-card .card-badge {
+  background: var(--red); font-size: 8px; letter-spacing: 1px;
+}
+
+/* FOOTER */
+footer {
+  padding: 48px 64px 24px;
+  border-top: 1px solid var(--border-lt);
+  background: var(--bg);
+}
+.footer-top {
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  align-items: center; gap: 32px; margin-bottom: 32px;
+}
+.footer-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px; font-weight: 400; letter-spacing: 4px;
+  color: var(--text); text-decoration: none;
+}
+.footer-nav { display: flex; gap: 32px; list-style: none; justify-content: center; }
+.footer-nav a {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text-lt); text-decoration: none; transition: color 0.2s;
+}
+.footer-nav a:hover { color: var(--red); }
+.footer-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.footer-social { display: flex; gap: 20px; }
+.footer-social a {
+  font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--text-lt); text-decoration: none; transition: color 0.2s;
+}
+.footer-social a:hover { color: var(--red); }
+.footer-copy {
+  display: block; text-align: center; padding-top: 24px;
+  border-top: 1px solid var(--border-lt);
+  font-size: 10px; letter-spacing: 1px; color: var(--text-lt); opacity: 0.6;
+}
+
+/* YOUTUBE BANNER */
+.yt-banner {
+  display: flex; align-items: center; justify-content: center; gap: 32px;
+  padding: 48px 64px; background: #1a1614; color: #faf8f5; text-decoration: none;
+  transition: background 0.3s;
+}
+.yt-banner:hover { background: #2a2420; }
+.yt-banner__icon { flex-shrink: 0; }
+.yt-banner__icon svg { width: 48px; height: 48px; }
+.yt-banner__text { max-width: 500px; }
+.yt-banner__title {
+  font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400;
+  margin-bottom: 6px; letter-spacing: 1px;
+}
+.yt-banner__sub { font-size: 13px; color: #9a9088; line-height: 1.5; }
+
+/* INSTAGRAM SECTION */
+.insta-section { text-align: center; padding: 60px 64px 40px; background: var(--bg2); }
+.insta-section__title {
+  font-family: 'Cormorant Garamond', serif; font-size: clamp(24px, 4vw, 36px);
+  font-weight: 300; color: var(--text); margin-bottom: 8px;
+}
+.insta-section__sub { font-size: 13px; color: var(--text-lt); margin-bottom: 32px; letter-spacing: 1px; }
+.insta-section__link {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--red); text-decoration: none; transition: opacity 0.2s;
+}
+.insta-section__link:hover { opacity: 0.7; }
+.insta-section__link svg { width: 16px; height: 16px; }
+
+/* MOBILE */
+@media (max-width: 900px) {
+  .nav { padding: 20px 24px; }
+  .nav-center { display: none; }
+  .page-header { padding: 120px 24px 40px; }
+  .filter-bar { padding: 20px 24px; }
+  .gallery-main { padding: 40px 24px 80px; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  .yt-banner { flex-direction: column; text-align: center; padding: 40px 24px; gap: 20px; }
+  .insta-section { padding: 40px 24px 30px; }
+  .series-special { padding: 40px 24px 60px; }
+  .series-special-grid { grid-template-columns: 1fr; gap: 16px; max-width: 400px; }
+  footer { grid-template-columns: 1fr; text-align: center; padding: 40px 24px; }
+  .footer-right { align-items: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <a href="index.html" class="footer-logo">SVITLA</a>
+  <ul class="nav-center">
+    <li><a href="gallery.html" class="active">Gallery</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contacts.html">Contacts</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-lang">
+      <a href="gallery.html" class="active">EN</a>
+      <a href="ua/gallery.html">УКР</a>
+      <a href="ru/gallery.html">RU</a>
+    </div>
+    <a href="https://www.instagram.com/svitla_embroidery/" target="_blank" class="nav-instagram" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+        <circle cx="12" cy="12" r="4"/>
+        <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
+      </svg>
+    </a>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<header class="page-header">
+  <p class="page-header-eyebrow">SVITLA · Works</p>
+  <h1 class="page-header-title">Gallery</h1>
+</header>
+
+<!-- FILTER BAR -->
+<div class="filter-bar" id="filterBar">
+  <button class="filter-btn active" data-filter="all">All Works</button>
+  <button class="filter-btn" data-filter="vedic">Vedic</button>
+  <button class="filter-btn" data-filter="ukrainian">Ukrainian</button>
+  <button class="filter-btn" data-filter="portrait">Portraits</button>
+  <button class="filter-btn" data-filter="nature">Nature</button>
+  <button class="filter-btn" data-filter="dragon">Dragon Series</button>
+</div>
+
+<!-- GALLERY -->
+<main class="gallery-main">
+  <div class="gallery-grid" id="galleryGrid">
+
+    <!-- ROW 1: Ganesh, Meditations, Maruti -->
+    <a href="ganesh.html" class="work-card" data-category="vedic portrait">
+      <div class="card-img-wrap">
+        <img class="card-img" src="svitla.live/images/tild6262-3461-4435-a264-386461666336__ganesh-g-svitla_embr.png" alt="Ganesh">
+      </div>
+      <div class="card-info">
+        <p class="card-name">Ganesh</p>
+        <div class="card-meta"><span class="card-series">32×26 cm</span><span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+    <a href="meditations.html" class="work-card" data-category="vedic">
+      <div class="card-img-wrap">
+        <img class="card-img" src="svitla.live/images/tild6261-3338-4461-a539-626638326330__svitla-cover-sq_01.png" alt="Meditations Series">
+      </div>
+      <div class="card-info">
+        <p class="card-name">Meditations Series</p>
+        <div class="card-meta"><span class="card-series">Transformation</span><span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+    <a href="maruti.html" class="work-card" data-category="vedic portrait">
+      <div class="card-img-wrap">
+        <img class="card-img" src="svitla.live/images/tild3663-6233-4638-a435-616134313539__maruti-svitla-embroi.png" alt="Maruti">
+      </div>
+      <div class="card-info">
+        <p class="card-name">Maruti</p>
+        <div class="card-meta"><span class="card-series">18×18 cm</span><span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+    <!-- ROW 2: Shani, Arhistratig, Mavka -->
+    <a href="shani.html" class="work-card" data-category="vedic portrait">
+      <div class="card-img-wrap">
+        <img class="card-img" src="svitla.live/images/tild3063-3530-4333-a463-386264333264__svitla-shani-1500-2.png" alt="Shani Dev">
+      </div>
+      <div class="card-info">
+        <p class="card-name">Shani Dev</p>
+        <div class="card-meta"><span class="card-series">23×23 cm</span><span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+    <a href="arhistratig.html" class="work-card" data-category="ukrainian">
+      <div class="card-img-wrap">
+        <img class="card-img" src="svitla.live/images/tild6231-6562-4764-b665-653266306264__21-slideb--03.png" alt="Arhistratig">
+      </div>
+      <div class="card-info">
+        <p class="card-name">Arhistratig</p>
+        <div class="card-meta"><span class="card-series">50×120 cm</span><span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+    <a href="mavka.html" class="work-card" data-category="ukrainian portrait">
+      <div class="card-img-wrap">
+        <img class="card-img" src="svitla.live/images/tild6139-3633-4132-a131-613764353965__svitla-mavka-cover-0.png" alt="Mavka">
+      </div>
+      <div class="card-info">
+        <p class="card-name">Mavka</p>
+        <div class="card-meta"><span class="card-series">18×18 cm</span><span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+    <!-- ROW 3: Sarasvati, Portrait #1, Portrait #2 -->
+    <a href="sarasvati.html" class="work-card" data-category="vedic">
+      <div class="card-img-wrap">
+        <img class="card-img" src="svitla.live/images/tild3034-3036-4439-b039-613136396330__svitla-sarasvati-par.png" alt="Sarasvati">
+      </div>
+      <div class="card-info">
+        <p class="card-name">Sarasvati</p>
+        <div class="card-meta"><span class="card-series">50×50 cm</span><span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+    <a href="portrait-artem.html" class="work-card" data-category="portrait">
+      <div class="card-img-wrap">
+        <img class="card-img" src="svitla.live/images/tild3161-3363-4530-a261-663963623134__inst-artem-07s.png" alt="Portrait #1 Artem">
+      </div>
+      <div class="card-info">
+        <p class="card-name">Portrait #1</p>
+        <div class="card-meta"><span class="card-series">18×18 cm</span><span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+    <a href="portrait-roma.html" class="work-card" data-category="portrait">
+      <div class="card-img-wrap">
+        <img class="card-img" src="svitla.live/images/tild3064-3939-4031-b735-633330616332__svitla-portrait2-cov.png" alt="Portrait #2 Roma">
+      </div>
+      <div class="card-info">
+        <p class="card-name">Portrait #2</p>
+        <div class="card-meta"><span class="card-series">18×18 cm</span><span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+    <!-- ROW 4: Ray, White Swan, Young Dragon -->
+    <a href="ray.html" class="work-card" data-category="nature dragon">
+      <div class="card-img-wrap">
+        <img class="card-img" src="svitla.live/images/tild6132-3833-4762-a435-376361323931__svitla-ray-cover.png" alt="Ray">
+      </div>
+      <div class="card-info">
+        <p class="card-name">Ray</p>
+        <div class="card-meta"><span class="card-series">50×50 cm</span><span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+    <a href="swan.html" class="work-card" data-category="nature">
+      <div class="card-img-wrap">
+        <img class="card-img" src="svitla.live/images/tild3039-3765-4433-b762-366563316337__svitla-swan--03.png" alt="White Swan">
+      </div>
+      <div class="card-info">
+        <p class="card-name">White Swan</p>
+        <div class="card-meta"><span class="card-series">18×18 cm</span><span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+    <a href="dragoneye.html" class="work-card" data-category="dragon">
+      <div class="card-img-wrap">
+        <img class="card-img" src="svitla.live/images/tild6632-3631-4561-a263-326665303062__svitla_dragoneye-emb.png" alt="Young Dragon's Eye">
+      </div>
+      <div class="card-info">
+        <p class="card-name">Young Dragon's Eye</p>
+        <div class="card-meta"><span class="card-series">18×18 cm</span><span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+    <!-- ROW 5: Dragon Cameron, Kusanagi, Ganapati -->
+    <a href="dragon-cameron.html" class="work-card" data-category="dragon">
+      <div class="card-img-wrap">
+        <img class="card-img" src="svitla.live/images/tild3762-3236-4461-b336-373431653737__svitla_dragoncameron.png" alt="Dragon Cameron">
+      </div>
+      <div class="card-info">
+        <p class="card-name">Dragon Cameron</p>
+        <div class="card-meta"><span class="card-series">18×18 cm</span><span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+    <a href="dragon-kusanagi.html" class="work-card" data-category="dragon">
+      <div class="card-img-wrap">
+        <img class="card-img" src="svitla.live/images/tild3363-3232-4137-b866-636462343333__dragonkusanagi-svitl.png" alt="Kusanagi">
+      </div>
+      <div class="card-info">
+        <p class="card-name">Kusanagi</p>
+        <div class="card-meta"><span class="card-series">18×18 cm</span><span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+    <a href="ganapati.html" class="work-card" data-category="vedic portrait">
+      <div class="card-img-wrap">
+        <img class="card-img" src="svitla.live/images/tild3232-3161-4135-b636-663134373430__inst07-2_ganesha_emb.png" alt="Ganapati">
+      </div>
+      <div class="card-info">
+        <p class="card-name">Ganapati</p>
+        <div class="card-meta"><span class="card-series">18×18 cm</span><span class="card-arrow">→</span></div>
+      </div>
+    </a>
+    <!-- Flowers & Butterflies -->
+    <a href="flowers-butterflies.html" class="work-card" data-category="nature">
+      <div class="card-img-wrap">
+        <img class="card-img" src="svitla.live/images/tild3733-3438-4462-b539-653638343535__flowersbutterflies-c.png" alt="Flowers & Butterflies">
+      </div>
+      <div class="card-info">
+        <p class="card-name">Flowers & Butterflies</p>
+        <div class="card-meta"><span class="card-series">15 cm</span><span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+    <!-- Patterns of Time -->
+    <a href="patterns.html" class="work-card" data-category="nature">
+      <div class="card-img-wrap">
+        <img class="card-img" src="svitla.live/images/tild6332-3536-4536-a331-373731316439__svitla-vizerunki-cov.png" alt="Patterns of Time">
+      </div>
+      <div class="card-info">
+        <p class="card-name">Patterns of Time</p>
+        <div class="card-meta"><span class="card-series">18×18 cm</span><span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+    <!-- Dandelions -->
+    <a href="dandelions.html" class="work-card" data-category="nature">
+      <div class="card-img-wrap">
+        <img class="card-img" src="svitla.live/images/tild3532-3264-4532-b565-393433376130__dandelions-01.png" alt="Dandelions">
+      </div>
+      <div class="card-info">
+        <p class="card-name">Dandelions</p>
+        <div class="card-meta"><span class="card-series">20×20 cm</span><span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+    <!-- Landscape -->
+    <a href="landscape.html" class="work-card" data-category="nature">
+      <div class="card-img-wrap">
+        <img class="card-img" src="svitla.live/images/tild3366-3734-4131-a137-383438633363__svitla-landscape-cov.png" alt="Landscape">
+      </div>
+      <div class="card-info">
+        <p class="card-name">Landscape</p>
+        <div class="card-meta"><span class="card-series">25×18 cm</span><span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+    <!-- Butterfly -->
+    <a href="butterfly.html" class="work-card" data-category="nature">
+      <div class="card-img-wrap">
+        <img class="card-img" src="svitla.live/images/tild3061-3635-4263-a634-653665343234__svitla-butterfly-cov.png" alt="Butterfly">
+      </div>
+      <div class="card-info">
+        <p class="card-name">Butterfly</p>
+        <div class="card-meta"><span class="card-series">25×25 cm</span><span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+  </div>
+</main>
+
+<!-- 25 YEARS AGO SECTION -->
+<section class="series-special">
+  <div class="series-special-header">
+    <h2 class="series-special-title">From the series &ldquo;25 years ago&rdquo;</h2>
+  </div>
+  <div class="series-special-grid">
+
+    <a href="sappho.html" class="work-card series-special-card" data-category="portrait">
+      <div class="card-img-wrap">
+        <img class="card-img" src="svitla.live/images/tild6336-3362-4230-b235-383666356536__sappho25.png" alt="Sappho">
+        <span class="card-badge">25 years ago</span>
+      </div>
+      <div class="card-info">
+        <p class="card-name">Sappho</p>
+        <div class="card-meta"><span class="card-series">25×25 cm</span><span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+    <a href="mozart.html" class="work-card series-special-card" data-category="portrait">
+      <div class="card-img-wrap">
+        <img class="card-img" src="svitla.live/images/tild3135-6561-4366-b565-626164633832__mozart25.png" alt="Mozart">
+        <span class="card-badge">25 years ago</span>
+      </div>
+      <div class="card-info">
+        <p class="card-name">Mozart</p>
+        <div class="card-meta"><span class="card-series">18×26 cm</span><span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+    <a href="portrait-roma.html" class="work-card series-special-card" data-category="portrait">
+      <div class="card-img-wrap">
+        <img class="card-img" src="svitla.live/images/tild3164-6539-4936-b566-316265323532__maria25.png" alt="Maria">
+        <span class="card-badge">25 years ago</span>
+      </div>
+      <div class="card-info">
+        <p class="card-name">Maria</p>
+        <div class="card-meta"><span class="card-series">45×77 cm</span><span class="card-arrow">→</span></div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- YOUTUBE BANNER -->
+<a href="https://www.youtube.com/watch?v=35rbjnMweCQ" target="_blank" class="yt-banner">
+  <div class="yt-banner__icon">
+    <svg viewBox="0 0 48 48" fill="none"><path d="M43.2 13.2a5.1 5.1 0 00-3.6-3.6C36.4 8.6 24 8.6 24 8.6s-12.4 0-15.6 1a5.1 5.1 0 00-3.6 3.6C3.8 16.4 3.8 24 3.8 24s0 7.6 1 10.8a5.1 5.1 0 003.6 3.6c3.2 1 15.6 1 15.6 1s12.4 0 15.6-1a5.1 5.1 0 003.6-3.6c1-3.2 1-10.8 1-10.8s0-7.6-1-10.8z" fill="#c8282a"/><path d="M20 30.4V17.6L31.2 24 20 30.4z" fill="#faf8f5"/></svg>
+  </div>
+  <div class="yt-banner__text">
+    <p class="yt-banner__title">Watch the creation process</p>
+    <p class="yt-banner__sub">See how thread paintings come to&nbsp;life — from first stitch to&nbsp;finished artwork on&nbsp;my YouTube channel</p>
+  </div>
+</a>
+
+<!-- INSTAGRAM SECTION -->
+<section class="insta-section">
+  <h2 class="insta-section__title">More works on my Instagram</h2>
+  <p class="insta-section__sub">Follow @svitla_embroidery for new works, processes & behind the scenes</p>
+  <div id="insta-widget" style="max-width:1200px;margin:0 auto;">
+    <behold-widget feed-id="pvLVGExLtDYs6ldDH0yc"></behold-widget>
+    <script>(()=>{const d=document,s=d.createElement("script");s.type="module";s.src="https://w.behold.so/widget.js";d.head.append(s);})();</script>
+  </div>
+  <div style="margin-top:32px;">
+    <a href="https://www.instagram.com/svitla_embroidery/" target="_blank" class="insta-section__link">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+      @svitla_embroidery
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <a href="index.html" class="footer-logo">SVITLA</a>
+    <ul class="footer-nav">
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="about.html">About</a></li>
+      <li><a href="contacts.html">Contacts</a></li>
+    </ul>
+    <div class="footer-right">
+      <div class="footer-social">
+        <a href="https://www.instagram.com/svitla_embroidery/" target="_blank">Instagram</a>
+        <a href="mailto:svitlalive@gmail.com">Email</a>
+      </div>
+    </div>
+  </div>
+  <span class="footer-copy">Thread Painting Arts by Svitla. &copy; All images courtesy of author</span>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Filter (supports space-separated multi-categories)
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.gallery-grid .work-card');
+  const specialSection = document.querySelector('.series-special');
+
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const filter = btn.dataset.filter;
+
+      cards.forEach(card => {
+        const cats = (card.dataset.category || '').split(' ');
+        const match = filter === 'all' || cats.includes(filter);
+        card.style.display = match ? 'block' : 'none';
+      });
+
+      // "25 years ago" section only on ALL
+      if (specialSection) {
+        specialSection.style.display = filter === 'all' ? '' : 'none';
+      }
+    });
+  });
+</script>
+</body>
+</html>

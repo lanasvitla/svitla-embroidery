@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Знайомство — SVITLA</title>
+<meta name="description" content="SVITLA — Майстер створення реальності. Я малюю нитками, плету з них сенси.">
+<link rel="icon" href="../favicon.ico" type="image/x-icon">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+:root { --bg: #faf8f5; --bg2: #f3efe9; --linen: #ede8df; --red: #c8282a; --red-dark: #8b1010; --red-soft: #e04040; --text: #2a2520; --text-md: #5a534a; --text-lt: #9a9088; --border: rgba(200,40,42,0.12); --border-lt: rgba(42,37,32,0.08); }
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-weight: 300; overflow-x: hidden; }
+::-webkit-scrollbar { width: 4px; } ::-webkit-scrollbar-track { background: var(--bg2); } ::-webkit-scrollbar-thumb { background: var(--red); border-radius: 2px; }
+.nav { position: fixed; top: 0; left: 0; right: 0; z-index: 200; display: flex; align-items: center; justify-content: space-between; padding: 24px 64px; background: rgba(250,248,245,0.94); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-lt); transition: padding 0.3s; }
+.nav.scrolled { padding: 16px 64px; }
+.nav-center { display: flex; gap: 48px; list-style: none; }
+.nav-center a { font-size: 11px; font-weight: 400; letter-spacing: 2px; text-transform: uppercase; color: var(--text-md); text-decoration: none; transition: color 0.25s; position: relative; padding-bottom: 4px; }
+.nav-center a::after { content: ''; position: absolute; bottom: 0; left: 0; width: 0; height: 1px; background: var(--red); transition: width 0.3s ease; }
+.nav-center a:hover { color: var(--red); } .nav-center a:hover::after { width: 100%; }
+.nav-right { display: flex; align-items: center; gap: 24px; }
+.nav-lang { display: flex; gap: 8px; }
+.nav-lang a { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-lt); text-decoration: none; transition: color 0.2s; padding: 4px 6px; }
+.nav-lang a.active, .nav-lang a:hover { color: var(--red); }
+.nav-instagram { display: flex; align-items: center; color: var(--text-md); text-decoration: none; transition: color 0.2s; }
+.nav-instagram:hover { color: var(--red); } .nav-instagram svg { width: 16px; height: 16px; }
+.about-hero { display: grid; grid-template-columns: 1fr 1fr; min-height: 560px; padding-top: 120px; }
+.about-hero__img { overflow: hidden; background: var(--linen); }
+.about-hero__img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.about-hero__text { display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 60px 48px; }
+.about-hero__title { font-family: 'Cormorant Garamond', serif; font-size: 42px; font-weight: 600; letter-spacing: 6px; color: var(--red); margin-bottom: 8px; }
+.about-hero__subtitle { font-size: 20px; font-weight: 300; color: var(--text-md); margin-bottom: 32px; }
+.about-hero__divider { width: 60px; height: 1px; background: var(--border); margin-bottom: 32px; }
+.about-hero__descr { font-size: 17px; line-height: 1.85; color: var(--text-md); max-width: 400px; text-align: left; }
+.text-block { max-width: 960px; margin: 0 auto; padding: 45px 64px 60px; }
+.text-block p { font-size: 17px; line-height: 1.9; color: var(--text-md); }
+.tilda-grid { display: grid; gap: 20px; max-width: 1200px; margin: 0 auto; }
+.tilda-grid--662 { grid-template-columns: 2fr 1fr; grid-template-rows: 1fr auto; }
+.tilda-grid--662 .grid-item:nth-child(3) { grid-column: span 2; }
+.tilda-grid--680 { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr auto; }
+.tilda-grid--680 .grid-item:nth-child(1) { grid-row: span 2; }
+.tilda-grid--680 .grid-item--wide { grid-column: span 2; }
+.tilda-grid--680-5 { grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.tilda-grid--680-5 .grid-item:nth-child(1) { grid-row: span 2; }
+.grid-item { overflow: hidden; background: var(--linen); }
+.grid-item a { display: block; width: 100%; height: 100%; }
+.grid-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s ease; }
+.grid-item:hover img { transform: scale(1.03); }
+.tilda-grid--662 .grid-item { min-height: 320px; }
+.tilda-grid--662 .grid-item:nth-child(3) { min-height: 260px; }
+.tilda-grid--680 .grid-item:nth-child(1) { min-height: 440px; }
+.tilda-grid--680 .grid-item:not(:first-child):not(.grid-item--wide) { min-height: 210px; }
+.tilda-grid--680 .grid-item--wide { min-height: 280px; }
+.tilda-grid--680-5 .grid-item:nth-child(1) { min-height: 440px; }
+.tilda-grid--680-5 .grid-item:not(:first-child) { min-height: 210px; }
+.cta-section { text-align: center; padding: 45px 64px 90px; max-width: 960px; margin: 0 auto; }
+.cta-section p { font-size: 17px; line-height: 1.9; color: var(--text-md); margin-bottom: 40px; }
+.btn-primary { display: inline-flex; align-items: center; gap: 10px; padding: 15px 44px; background: var(--red); color: #faf8f5; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; font-weight: 400; text-decoration: none; transition: background 0.3s, transform 0.3s; border: none; cursor: pointer; position: relative; overflow: hidden; }
+.btn-primary::after { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, transparent 30%, rgba(255, 140, 110, 0.45) 50%, transparent 70%); background-size: 300% 300%; animation: btnSweep 4s ease-in-out infinite; }
+@keyframes btnSweep { 0% { background-position: 100% 100%; } 50% { background-position: 0% 0%; } 100% { background-position: 100% 100%; } }
+.btn-primary:hover { background: var(--red-dark); transform: translateY(-2px); }
+footer { padding: 48px 64px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 32px; border-top: 1px solid var(--border-lt); background: var(--bg); }
+.footer-nav { display: flex; gap: 32px; list-style: none; justify-content: center; }
+.footer-nav a { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-lt); text-decoration: none; transition: color 0.2s; }
+.footer-nav a:hover { color: var(--red); }
+.footer-right { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.footer-social { display: flex; gap: 20px; }
+.footer-social a { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-lt); text-decoration: none; transition: color 0.2s; }
+.footer-social a:hover { color: var(--red); }
+.footer-copy { font-size: 10px; letter-spacing: 1px; color: var(--text-lt); opacity: 0.6; }
+.reveal { opacity: 0; transform: translateY(32px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.reveal.visible { opacity: 1; transform: none; }
+@media (max-width: 900px) {
+  .nav { padding: 20px 24px; } .nav-center { display: none; }
+  .about-hero { grid-template-columns: 1fr; min-height: auto; padding-top: 80px; }
+  .about-hero__img { height: 70vw; max-height: 400px; }
+  .about-hero__text { padding: 40px 24px; }
+  .text-block { padding: 30px 24px 40px; }
+  .tilda-grid--662, .tilda-grid--680, .tilda-grid--680-5 { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+  .tilda-grid--662 .grid-item, .tilda-grid--680 .grid-item, .tilda-grid--680-5 .grid-item { min-height: 0 !important; aspect-ratio: 1/1; grid-row: auto !important; grid-column: auto !important; }
+  .tilda-grid--662 .grid-item:nth-child(3), .tilda-grid--680 .grid-item--wide { grid-column: span 2 !important; aspect-ratio: 16/9; }
+  .hide-mobile { display: none !important; }
+  .tilda-grid--662 .grid-item:first-child { grid-column: span 2 !important; aspect-ratio: 16/9; }
+  .cta-section { padding: 30px 24px 60px; }
+  footer { grid-template-columns: 1fr; text-align: center; padding: 28px 24px; gap: 16px; }
+  .footer-right { align-items: center; } .footer-nav { gap: 20px; flex-wrap: wrap; justify-content: center; }
+}
+</style>
+</head>
+<body>
+<nav class="nav" id="nav">
+  <a href="index.html" style="font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; letter-spacing: 4px; color: var(--text); text-decoration: none;">SVITLA</a>
+  <ul class="nav-center">
+    <li><a href="gallery.html">Твори</a></li>
+    <li><a href="shop.html">Крамниця</a></li>
+    <li><a href="about.html" style="color: var(--red);">Знайомство</a></li>
+    <li><a href="contacts.html">Контакт</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-lang">
+      <a href="../about.html">EN</a>
+      <a href="about.html" class="active">УКР</a>
+      <a href="../ru/about.html">RU</a>
+    </div>
+    <a href="https://www.instagram.com/svitla_embroidery/" target="_blank" class="nav-instagram" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+    </a>
+  </div>
+</nav>
+
+<section class="about-hero">
+  <div class="about-hero__img">
+    <img src="../images/Author11.png" alt="SVITLA — художниця за роботою">
+  </div>
+  <div class="about-hero__text">
+    <h1 class="about-hero__title">SVITLA</h1>
+    <p class="about-hero__subtitle">Майстер створення реальності</p>
+    <div class="about-hero__divider"></div>
+    <p class="about-hero__descr">Малювати можна не&nbsp;лише фарбами чи олівцями. Можна робити надзвичайні картини піском або навіть складати їх&nbsp;з&nbsp;різних речей. В&nbsp;своїх творах я&nbsp;малюю нитками. Це легко, якщо відчуваєш, що&nbsp;це саме твій матеріал. Але це&nbsp;й справжній незвичний містичний, та&nbsp;навіть магічний процес.</p>
+  </div>
+</section>
+
+<div class="text-block reveal">
+  <p>Все починається з&nbsp;бажання перетворити реальність у&nbsp;щось нове, краще та&nbsp;світліше. Бажання приносить ідеї сюжету. Вимальовується графічна форма цієї ідеї, а&nbsp;паралельно усе це обростає знаками, що&nbsp;з'являються чи&nbsp;то у&nbsp;реальності, чи&nbsp;у&nbsp;підсвідомості. Вони, як пазли, зчіпляються один з&nbsp;одним та&nbsp;ведуть цю ідею до&nbsp;реалізації.<br><br>Так саме відбувається і&nbsp;з&nbsp;картинами на&nbsp;замовлення, які створюються для іншого «власника бажань». Адже усі ми&nbsp;хочемо щось реалізувати у&nbsp;своєму житті і&nbsp;не&nbsp;завжди це залежить лише від наших зусиль. Іноді потрібно просто поговорити з&nbsp;реальністю. Пошаманити. Вийти на&nbsp;ще один рівень взаємодії зі&nbsp;світом…<br><br>Я&nbsp;помітила, що&nbsp;це мені вдається не&nbsp;лише для себе, але&nbsp;й для інших.</p>
+</div>
+
+<div class="tilda-grid tilda-grid--662 reveal">
+  <div class="grid-item"><a href="gallery.html"><img src="../svitla.live/images/tild3231-3866-4230-b731-343937633436__big1680-3_1.jpg" alt="Робота" loading="lazy"></a></div>
+  <div class="grid-item hide-mobile"><a href="ray.html"><img src="../svitla.live/images/tild6431-3835-4836-b535-306638633930__svitla-ray-main.png" alt="Рей" loading="lazy"></a></div>
+  <div class="grid-item"><a href="gallery.html"><img src="../svitla.live/images/tild3564-6362-4439-b261-663965336330__svitla-embroidery-dr.png" alt="Дракон" loading="lazy"></a></div>
+</div>
+
+<div class="text-block reveal">
+  <p>Мені подобається вишивати портрети. Той, хто зображується, це одночасно і&nbsp;суб'єкт, і&nbsp;об'єкт у&nbsp;взаємодії зі&nbsp;світом. Ось так складно, але&nbsp;це працює. Суб'єкт&nbsp;– бо&nbsp;перетворює первісну реальність, наповнюючи її новим змістом. Об'єкт&nbsp;– бо&nbsp;сам трансформується під впливом нової реальності, змінюючись та&nbsp;переростаючи у&nbsp;щось нове.<br><br>Тому дуже важливо, щоб замовник мав свою, важливу для нього ціль-мету. Я&nbsp;починаю працювати з&nbsp;цим рухом. А&nbsp;далі&nbsp;– відбуваються дива, тому що&nbsp;те, що&nbsp;проявляється у&nbsp;творі як оточення для портрету (та&nbsp;середа, в&nbsp;яку він вписується), виникає само. Це можуть бути нібито прості кольорові мотиви. Так може здаватися збоку, але&nbsp;не&nbsp;всередині, бо&nbsp;насправді в&nbsp;них «зашиті сенси». І&nbsp;це один з&nbsp;головних моментів, який я&nbsp;зрозуміла, коли моя пристрасть до&nbsp;малювання нитками захопила мене повністю. Я&nbsp;шию сенси. Це головне. Тому перша назва мого проекту так і&nbsp;оформилася для мене у&nbsp;назві&nbsp;– «Нитки сенсів».</p>
+</div>
+
+<div class="tilda-grid tilda-grid--662 reveal">
+  <div class="grid-item"><a href="gallery.html"><img src="../svitla.live/images/tild6330-3838-4032-a236-313337666663__svitla-mavka-imgw-01.png" alt="Мавка" loading="lazy"></a></div>
+  <div class="grid-item hide-mobile"><a href="gallery.html"><img src="../svitla.live/images/tild3836-3964-4036-a535-323031346432__w-svitla-portrait2-0.png" alt="Портрет" loading="lazy"></a></div>
+  <div class="grid-item"><a href="gallery.html"><img src="../svitla.live/images/tild6631-6262-4933-a135-303734313132__inst-artem-07s.png" alt="Портрет" loading="lazy"></a></div>
+</div>
+
+<div class="text-block reveal">
+  <p>Якщо я&nbsp;зображую тварин, то&nbsp;це теж символи доволі значущих для мене рухів. Наприклад, я&nbsp;дуже люблю Драконів, благородних містичних істот, які існують незалежно від того, вірить хтось в&nbsp;них або ні.</p>
+</div>
+
+<div class="tilda-grid tilda-grid--680 reveal">
+  <div class="grid-item"><a href="gallery.html"><img src="../svitla.live/images/tild6234-3633-4230-a264-663564613333__dragon-svitla-2.png" alt="Дракон" loading="lazy"></a></div>
+  <div class="grid-item"><a href="gallery.html"><img src="../svitla.live/images/tild3763-6663-4566-b537-656566613266__svitla_dragoncameron.png" alt="Dragon Cameron" loading="lazy"></a></div>
+  <div class="grid-item hide-mobile"><a href="gallery.html"><img src="../svitla.live/images/tild6363-3461-4430-a334-393166393566__dragonkusanagi-svitl.png" alt="Dragon Kusanagi" loading="lazy"></a></div>
+  <div class="grid-item grid-item--wide"><a href="gallery.html"><img src="../svitla.live/images/tild6130-3033-4436-a261-396166626566__svitla-swan--05_1.png" alt="Лебідь" loading="lazy"></a></div>
+</div>
+
+<div class="text-block reveal">
+  <p>Велика роль у&nbsp;моїй творчості відведена ведичній темі. Або&nbsp;– це скоріш також моє внутрішнє усвідомлення її через зображення Сарасваті, Ганеши, Ханумана чи&nbsp;медитуючих Девів, яким присвячена остання серія моїх робіт.</p>
+</div>
+
+<div class="tilda-grid tilda-grid--680-5 reveal">
+  <div class="grid-item"><a href="ganesh.html"><img src="../svitla.live/images/tild6136-6131-4237-a433-613466333062__ganesh-v-svitla_embr.png" alt="Ганеша" loading="lazy"></a></div>
+  <div class="grid-item"><a href="gallery.html"><img src="../svitla.live/images/tild3635-6535-4634-a533-393632303135__maruti-svitla-embroi.png" alt="Маруті" loading="lazy"></a></div>
+  <div class="grid-item"><a href="meditations.html"><img src="../svitla.live/images/tild6262-6232-4332-b862-376236633163__meditations-svitla-c.png" alt="Медитації" loading="lazy"></a></div>
+  <div class="grid-item"><a href="sarasvati.html"><img src="../svitla.live/images/tild6262-3430-4162-b632-313834333963__svitla-sarasvati-par.png" alt="Сарасваті" loading="lazy"></a></div>
+  <div class="grid-item hide-mobile"><a href="gallery.html"><img src="../svitla.live/images/tild6532-6333-4933-a531-343337363439__svitla-shani-1500-2.png" alt="Шані" loading="lazy"></a></div>
+</div>
+
+<div class="cta-section reveal">
+  <p>Буду рада, якщо мої твори принесуть трохи більше світла у&nbsp;ваше життя. А&nbsp;якщо у&nbsp;вас є&nbsp;бажання чи нагальна потреба змінити свою реальність на&nbsp;краще, я&nbsp;можу допомогти проявитися цій новій реальності та&nbsp;сплету нитки сенсів вашої особистої трансформації.</p>
+  <a href="gallery.html" class="btn-primary">Дивитись галерею творів</a>
+</div>
+
+<footer>
+  <a href="index.html" style="font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; letter-spacing: 4px; color: var(--text); text-decoration: none;">SVITLA</a>
+  <ul class="footer-nav">
+    <li><a href="gallery.html">Твори</a></li>
+    <li><a href="shop.html">Крамниця</a></li>
+    <li><a href="about.html">Знайомство</a></li>
+    <li><a href="contacts.html">Контакт</a></li>
+  </ul>
+  <div class="footer-right">
+    <div class="footer-social">
+      <a href="https://www.instagram.com/svitla_embroidery/" target="_blank">Instagram</a>
+      <a href="mailto:svitlalive@gmail.com">Email</a>
+    </div>
+    <span class="footer-copy">Thread Painting Arts by Svitla. © All images courtesy of author</span>
+  </div>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 40); });
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

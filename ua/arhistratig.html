@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Архістратиг — SVITLA</title>
+<meta name="description" content="Архістратиг — Святий Михайло, захисник Києва. Авторська вишивка гладдю 55×125 cm.">
+<meta property="og:title" content="Архістратиг — SVITLA">
+<meta property="og:description" content="Святий Михайло – захисник Києва. Живопис нитками, авторська вишивка гладдю.">
+<meta property="og:image" content="../svitla.live/images/tild6663-6666-4531-a132-396262323066__svitla-arh-gorizont-.jpg">
+<link rel="alternate" hreflang="uk" href="arhistratig.html">
+<link rel="alternate" hreflang="en" href="../arhistratig.html">
+<link rel="alternate" hreflang="ru" href="../ru/arhistratig.html">
+<link rel="icon" href="../favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/artwork.css">
+<style>
+/* === Checkerboard layout === */
+.chess-block { display:flex; gap:0; padding:60px 0; max-width:1200px; margin:0 auto; }
+.chess-block.reverse { flex-direction:row-reverse; }
+.chess-text, .chess-gallery { flex:1; min-width:0; padding:0 30px; box-sizing:border-box; }
+.chess-text h3 { color:#c0392b; font-size:22px; font-weight:600; margin:0 0 18px; font-family:'Inter',sans-serif; }
+.chess-text p { font-size:18px; line-height:1.7; color:#111; font-weight:300; margin:0 0 14px; }
+.chess-text a { color:#c0392b; text-decoration:underline; }
+
+/* Slider inside chess block */
+.mini-slider { position:relative; overflow:hidden; background:#f9f9f9; border-radius:6px; }
+.mini-slider .ms-track { display:flex; transition:transform .35s ease; }
+.mini-slider .ms-slide { flex:0 0 100%; }
+.mini-slider .ms-slide img { width:100%; display:block; cursor:pointer; }
+.mini-slider .ms-arrows { position:absolute; top:50%; width:100%; display:flex; justify-content:space-between; pointer-events:none; transform:translateY(-50%); z-index:2; }
+.mini-slider .ms-arrow { pointer-events:auto; background:rgba(255,255,255,.85); border:none; width:32px; height:32px; font-size:20px; cursor:pointer; border-radius:4px; display:flex; align-items:center; justify-content:center; }
+.ms-thumbs { display:flex; gap:4px; margin-top:6px; overflow-x:auto; padding:4px 0; }
+.ms-thumbs img { width:56px; height:42px; object-fit:cover; cursor:pointer; border:2px solid transparent; border-radius:3px; flex-shrink:0; transition:border-color .2s; }
+.ms-thumbs img.active { border-color:#c0392b; }
+
+/* Specs bar */
+.specs-bar { display:flex; justify-content:center; gap:48px; flex-wrap:wrap; padding:36px 20px; background:#fafafa; border-top:1px solid #eee; border-bottom:1px solid #eee; margin-bottom:30px; }
+.spec-item { text-align:center; }
+.spec-item .spec-label { font-size:12px; text-transform:uppercase; letter-spacing:2px; color:#999; margin-bottom:4px; }
+.spec-item .spec-value { font-size:18px; color:#111; font-weight:500; }
+
+/* Intro red heading */
+.intro-heading { color:#c0392b; font-weight:600; }
+
+/* Full canvas (big painting) */
+.full-canvas { max-width:1200px; margin:0 auto; padding:30px 0; }
+.full-canvas img { width:100%; display:block; }
+
+/* Videos grid */
+.videos-section { max-width:1200px; margin:0 auto; padding:60px 20px; }
+.videos-section h2 { color:#c0392b; font-size:26px; text-align:center; margin-bottom:8px; }
+.videos-section .videos-sub { text-align:center; font-size:18px; color:#555; margin-bottom:30px; }
+.yt-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(320px, 1fr)); gap:20px; }
+.yt-grid a { display:block; position:relative; border-radius:6px; overflow:hidden; }
+.yt-grid a img { width:100%; display:block; }
+.yt-grid a .yt-play { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:54px; height:38px; background:rgba(0,0,0,.7); border-radius:8px; display:flex; align-items:center; justify-content:center; }
+.yt-grid a .yt-play svg { width:20px; height:20px; fill:#fff; }
+
+/* Mobile */
+@media(max-width:768px){
+  .chess-block, .chess-block.reverse { flex-direction:column; padding:30px 0; }
+  .chess-text, .chess-gallery { padding:0 20px; }
+  .chess-text { margin-bottom:20px; }
+  .chess-text p { font-size:14px; }
+  .specs-bar { gap:24px; }
+  .yt-grid { grid-template-columns:1fr; }
+  #ytSmallGrid { grid-template-columns:repeat(2,1fr) !important; }
+}
+</style>
+</head>
+<body>
+<nav class="nav" id="nav">
+  <a href="index.html" class="logo-text">SVITLA</a>
+  <ul class="nav-center">
+    <li><a href="gallery.html" class="active">Твори</a></li>
+    <li><a href="shop.html">Крамниця</a></li>
+    <li><a href="about.html">Знайомство</a></li>
+    <li><a href="contacts.html">Контакт</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-lang">
+      <a href="../arhistratig.html">EN</a>
+      <a href="arhistratig.html" class="active">УКР</a>
+      <a href="../ru/arhistratig.html">RU</a>
+    </div>
+    <a href="https://www.instagram.com/svitla_embroidery/" target="_blank" class="nav-instagram" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/></svg>
+    </a>
+  </div>
+</nav>
+
+<!-- 1. HERO -->
+<section class="hero">
+  <img class="hero-img" src="../svitla.live/images/tild6663-6666-4531-a132-396262323066__svitla-arh-gorizont-.jpg" alt="Архістратиг — живопис нитками SVITLA">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 class="hero-title">Архістратиг</h1>
+    <p class="hero-sub">Святий Михайло&nbsp;– захисник Києва</p>
+  </div>
+</section>
+
+<!-- 2. INTRO -->
+<div class="intro">
+  <h3 class="intro-heading" style="font-family:'Cormorant Garamond',serif;font-size:28px;margin-bottom:16px">Ідея. Ескіз. Вишивка.</h3>
+  <p>Сама ідея картини прийшла на&nbsp;дев'ятий день війни. Тоді постійно бомбардували Київ. Ескіз створювався довго, постійно уточнювався, і&nbsp;лише з&nbsp;20 травня розпочалась робота на&nbsp;полотні. Від ідеї до&nbsp;фіналу минуло 9&nbsp;місяців (символічно). Нову реальність через картину було створено до&nbsp;4&nbsp;грудня 2022&nbsp;року.</p>
+  <br>
+  <p>Початкова ідея прийшла одразу&nbsp;— це захист Архангела Михаїла для&nbsp;Києва (та&nbsp;всієї України). Всевидяче око зверху, руки Оранти, Лавра на&nbsp;щиті, хлопчик (як&nbsp;майбутнє) та&nbsp;червона калина, як&nbsp;ще один символ незламності, проявлялись поступово.</p>
+  <br>
+  <p>Фінальний розмір реальної роботи проявився як… 55&nbsp;см завширшки (максимум ширини на&nbsp;верстаті) та&nbsp;125&nbsp;см завдовжки. На&nbsp;сьогодні це наймасштабніша моя робота. Ідея зажадала таких пропорцій.</p>
+</div>
+
+<!-- 3. SPECS BAR -->
+<div class="specs-bar">
+  <div class="spec-item"><p class="spec-label">Техніка</p><p class="spec-value">Живопис нитками</p></div>
+  <div class="spec-item"><p class="spec-label">Тип</p><p class="spec-value">Авторська гладь</p></div>
+  <div class="spec-item"><p class="spec-label">Рік</p><p class="spec-value">2022</p></div>
+  <div class="spec-item"><p class="spec-label">Розмір</p><p class="spec-value">55×125 cm</p></div>
+</div>
+
+<!-- 4. SKETCH vs WORK COMPARISON -->
+<div class="full-canvas" style="padding:20px 0">
+  <img src="../svitla.live/images/tild3937-6262-4830-b833-373736613665__23-slideb-e-02.png" alt="Архістратиг — ескіз та робота">
+</div>
+
+<!-- ===== CHECKERBOARD BLOCKS ===== -->
+
+<!-- BLOCK 1: Візерунок захисту — TEXT LEFT, GALLERY RIGHT -->
+<div class="chess-block" id="block1">
+  <div class="chess-text">
+    <h3>Візерунок захисту</h3>
+    <p>Коли переходила до безкрайнього неба, подумала, що варто «закрити небо». Почала шукати інформацію про різні символи захисту, які є в українській вишивці, і взагалі світові символи-обереги. Ось так «закрию небо» — це безкiнечник та чотирикутник як мережа захисту. У безкінечнику заплутається будь-яке зло. Чотирикутник — зв'язок між світами.</p>
+    <p>Це був мій спосіб закрити небо над Україною. У кожного своя зброя. В мене це сенси, які зашиваються у картину і таким чином створюють нову реальність.</p>
+    <p>Захист неба дошила к 24.08.2022 — до Дня незалежності.</p>
+  </div>
+  <div class="chess-gallery">
+    <div class="mini-slider" data-slider="s1">
+      <div class="ms-track">
+        <div class="ms-slide"><img src="../svitla.live/images/tild3337-6534-4763-b335-613831363365__12-slideb-_-05.png" alt="Візерунок захисту 1"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild6333-3036-4338-b838-363163633732__12-slideb-_-01.png" alt="Візерунок захисту 2"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild3638-3565-4264-b836-363331633862__12-slideb-_-02.png" alt="Візерунок захисту 3"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild6330-3438-4566-a230-393264333665__12-slideb-_-03.png" alt="Візерунок захисту 4"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild6333-3565-4937-b061-306365303637__12-slideb-_-04.png" alt="Візерунок захисту 5"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild3432-6332-4261-a265-313933643062__21-slideb--02.png" alt="Візерунок захисту 6"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild6233-6436-4435-b834-313933653035__reels-19.png" alt="Візерунок захисту 7"></div>
+      </div>
+      <div class="ms-arrows"><button class="ms-arrow ms-prev">&#8249;</button><button class="ms-arrow ms-next">&#8250;</button></div>
+    </div>
+    <div class="ms-thumbs" data-for="s1"></div>
+  </div>
+</div>
+
+<!-- BLOCK 2: Небесні деталі — REVERSE (GALLERY LEFT, TEXT RIGHT) -->
+<div class="chess-block reverse" id="block2">
+  <div class="chess-text">
+    <h3>«Практичне освоєння» небесних деталей</h3>
+    <p>Коли все було на рівні ескізу, я думала: ну, це я даремно заклала такі великі частини Неба... Там же не буде деталей, і це буде нудно в процесі. Але — у всій картині немає жодного сантиметра нудної, не усвідомленої частини. У Небі особливо.</p>
+    <p>У небо до щита, наприклад, зашито захист (це було до 24 серпня, Дня незалежності). У небо над Архістратигом — зашита трансформація. І я навіть уявити собі не могла раніше, наскільки деталізованим може бути Небо...</p>
+    <p>Тепер уявляю.</p>
+  </div>
+  <div class="chess-gallery">
+    <div class="mini-slider" data-slider="s2">
+      <div class="ms-track">
+        <div class="ms-slide"><img src="../svitla.live/images/tild3432-3361-4463-a363-383731303433__21-slideb--01.png" alt="Небо 1"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild3866-3133-4633-b636-303364383034__23-slideb-e-01.png" alt="Небо 2"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild3138-3137-4362-b532-333932653262__30-slideb-1-01.png" alt="Небо 3"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild6366-3362-4339-b131-323637376262__31-slideb--01.png" alt="Небо 4"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild3438-6637-4666-a239-643736336265__34-2-03.png" alt="Небо 5"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild6262-6634-4737-b436-316134663639__reels-29.png" alt="Небо 6"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild6166-3966-4661-b434-613263336338__21-slideb--03.png" alt="Небо 7"></div>
+      </div>
+      <div class="ms-arrows"><button class="ms-arrow ms-prev">&#8249;</button><button class="ms-arrow ms-next">&#8250;</button></div>
+    </div>
+    <div class="ms-thumbs" data-for="s2"></div>
+  </div>
+</div>
+
+<!-- BLOCK 3: Крила — TEXT LEFT -->
+<div class="chess-block" id="block3">
+  <div class="chess-text">
+    <h3>Aрхістратиг. Крила</h3>
+    <p>Архангел Михаїл, войовничий ангел, заступник військових і захисник від усякого зла, традиційно вважається небесним покровителем Києва. В часи випробувань і нещасть щоразу світло його вогняного меча зрештою проганяло темряву, хай би якою непроглядною вона здавалася.</p>
+    <p>Меч Архістратига опущений, як на стародавньому гербі Київського воєводства, але очі палають, крила здіймаються та сягають небес, щит із Лаврою напотогові...</p>
+    <p>В ці складні часи мені дуже хотілося зробити захист, який, не сумніваюся, надає Архістратиг Києву та усій Україні, ще більш масштабним та відчутним.</p>
+  </div>
+  <div class="chess-gallery">
+    <div class="mini-slider" data-slider="s3">
+      <div class="ms-track">
+        <div class="ms-slide"><img src="../svitla.live/images/tild3537-3861-4239-a564-663963306337__big1680-arch.png" alt="Крила 1"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild6661-6363-4737-a634-356363646337__29-slideb-3-03.png" alt="Крила 2"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild3262-6561-4630-a330-656630343464__29-slideb-3-01.png" alt="Крила 3"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild3932-6135-4061-b463-323639663739__29-slideb-3-02.png" alt="Крила 4"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild6433-3266-4132-a131-366334353538__27-slideb-1-01.png" alt="Крила 5"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild3236-6138-4634-b464-313736363830__27-slideb-1-02.png" alt="Крила 6"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild6262-6237-4237-a337-326336353135__svitla-arh-parts-02.png" alt="Крила 7"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild3039-3266-4334-a433-653565386430__svitla-arh-gorizont1.png" alt="Крила 8"></div>
+      </div>
+      <div class="ms-arrows"><button class="ms-arrow ms-prev">&#8249;</button><button class="ms-arrow ms-next">&#8250;</button></div>
+    </div>
+    <div class="ms-thumbs" data-for="s3"></div>
+  </div>
+</div>
+
+<!-- BLOCK 4: Око, Оранта, Лики — REVERSE -->
+<div class="chess-block reverse" id="block4">
+  <div class="chess-text">
+    <h3>Всевидяче Око. Оранта. Лики</h3>
+    <p>Всевидяче око в моїй роботі — це не якийсь масонський символ, або той, що з 17 століття активно використовувався у православному іконописі. Це образ Всевидячого Бога і водночас — Сонця, що у індійській традиції має значення Дева Чакшу, тобто ока Бога.</p>
+    <p>Богоматір Оранта, Нерушима стіна — також світоносна покровителька Києва. Її руки з образу у соборі Київської Софії — ще одне додаткове коло захисту. Як і лики святих, які завжди наглядають за всіма нами.</p>
+  </div>
+  <div class="chess-gallery">
+    <div class="mini-slider" data-slider="s4">
+      <div class="ms-track">
+        <div class="ms-slide"><img src="../svitla.live/images/tild6364-3263-4633-a431-613261623033__20-slideb--03.png" alt="Око 1"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild3032-3033-4235-a539-323332656537__20-slideb--04.png" alt="Око 2"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild3830-3761-4565-a364-666161366262__20-slideb--01.png" alt="Око 3"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild3038-3066-4666-b663-663030303935__svitla-arh-gorizont-.png" alt="Око 4"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild6265-6433-4061-b336-383663643762__15-slideb--02.png" alt="Око 5"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild3434-3832-4135-a538-646465323039__16-slideb-.png" alt="Око 6"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild6535-3430-4732-a436-326333346437__14-slideb-.png" alt="Око 7"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild3261-6631-4066-a363-313834316139__327003306_7368933343.jpg" alt="Око 8"></div>
+      </div>
+      <div class="ms-arrows"><button class="ms-arrow ms-prev">&#8249;</button><button class="ms-arrow ms-next">&#8250;</button></div>
+    </div>
+    <div class="ms-thumbs" data-for="s4"></div>
+  </div>
+</div>
+
+<!-- BLOCK 5: Місто та храми — TEXT LEFT -->
+<div class="chess-block" id="block5">
+  <div class="chess-text">
+    <h3>Місто та храми в роботі</h3>
+    <p>Місто зображене схематично, але, сподіваюсь, ви впізнаєте і Поділ, і новий, поки ще недобудований Подільско-Воскресенський міст. І, звичайно ж, обіймаючий місто блакитною стрічкою Дніпро...</p>
+    <p>Храми в роботі — це собор Святої Софії, Михайлівський Золотоверхий монастир (на честь Михаїла Архангела) та Києво-Печерська Лавра, що зображена на щиті. Яскраві фіалки на шляху до дзвіниці Софійського собору — зі світлини, яка була зроблена у квітні 2022 року.</p>
+  </div>
+  <div class="chess-gallery">
+    <div class="mini-slider" data-slider="s5">
+      <div class="ms-track">
+        <div class="ms-slide"><img src="../svitla.live/images/tild3930-3032-4538-a438-616137326338__11-slideb-_path-01.png" alt="Місто 1"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild6535-3061-4435-a664-663035666639__11-slideb-_path-02.png" alt="Місто 2"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild6465-6262-4361-b466-363565323662__17-slideb-hramsofii-.png" alt="Софія 1"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild6163-6362-4238-a534-343764306131__17-slideb-hramsofii-.png" alt="Софія 2"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild6336-3430-4336-a364-356365326230__18-slideb-hrammichai.png" alt="Михайлівський 1"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild6234-6332-4834-a330-653039623132__18-slideb-hrammichai.png" alt="Михайлівський 2"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild6635-3263-4531-b936-383064366535__19-slideb-hramlavra-.png" alt="Лавра 1"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild6135-3166-4164-b864-613861636166__19-slideb-hramlavra-.png" alt="Лавра 2"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild3730-3132-4632-b966-333532623030__reels-17.png" alt="Reels"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild3338-3738-4436-b466-303466393165__09-slide-macro2-04.png" alt="Макро"></div>
+      </div>
+      <div class="ms-arrows"><button class="ms-arrow ms-prev">&#8249;</button><button class="ms-arrow ms-next">&#8250;</button></div>
+    </div>
+    <div class="ms-thumbs" data-for="s5"></div>
+  </div>
+</div>
+
+<!-- BLOCK 6: Маленький українець — REVERSE -->
+<div class="chess-block reverse" id="block6">
+  <div class="chess-text">
+    <h3>Маленький українець. Весна</h3>
+    <p>Маленький українець в роботі — це хлопчик Лео. Той самий, хто переспівав відому пісню «<a href="https://www.youtube.com/watch?v=cIJiM1jKyOE" target="_blank">Ой у лузі червона калина</a>» та став зіркою соцмереж. Він підкорив і мене теж. Це саме його образ — як образ майбутнього на картині.</p>
+    <p>До речі, якщо ви уважно придивитесь, то побачите, що обличчя Архістратига — це теж обличчя хлопчика Лео. Але вже доросле.</p>
+    <p>Ну, і, звичайно ж, весна у всьому її різномаїтті — це також моє відчуття України та щира віра в те, що життя, весна та Україна неодмінно переможуть.</p>
+  </div>
+  <div class="chess-gallery">
+    <div class="mini-slider" data-slider="s6">
+      <div class="ms-track">
+        <div class="ms-slide"><img src="../svitla.live/images/tild6633-6166-4665-b764-333261386666__24-slideb--01.png" alt="Хлопчик 1"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild3439-6638-4662-a463-636439633162__07-slide--.png" alt="Хлопчик 2"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild3561-3037-4465-b563-616335626530__06-slide--01.png" alt="Весна 1"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild3434-3066-4235-b535-356235616264__25-slideb-.png" alt="Весна 2"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild3830-6263-4135-b138-303030653535__01-slive--02.png" alt="Весна 3"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild3266-6630-4164-b038-326262343631__03-slide-macro-01.png" alt="Макро 1"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild3765-6530-4132-a632-393966363734__09-slide-macro2-02.png" alt="Макро 2"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild3165-6264-4538-a463-656239373462__24-slideb--02.png" alt="Хлопчик 3"></div>
+      </div>
+      <div class="ms-arrows"><button class="ms-arrow ms-prev">&#8249;</button><button class="ms-arrow ms-next">&#8250;</button></div>
+    </div>
+    <div class="ms-thumbs" data-for="s6"></div>
+  </div>
+</div>
+
+<!-- BLOCK 7: Помічники — TEXT LEFT -->
+<div class="chess-block" id="block7">
+  <div class="chess-text">
+    <h3>Помічники )</h3>
+    <p>Звичайно, не можна не пригадати тих, хто допомагав та надихав увесь цей час. І це не лише дух та стійкість українців, не лише беззаперечна віра у Перемогу та світле квітуче майбутнє України. Не лише допомога та натхнення, які давали весь цей час світлі образи, до яких я зверталась у роботі, і які більшою мірою керували ходом творіння.</p>
+    <p>Також це, наприклад, дивовижний Олівер, який інколи приїздив до мене в гості на канікули і дуже активно приймав участь у процесі.</p>
+  </div>
+  <div class="chess-gallery">
+    <div class="mini-slider" data-slider="s7">
+      <div class="ms-track">
+        <div class="ms-slide"><img src="../svitla.live/images/tild3164-6331-4266-a632-373466336531__22-slideb--02.png" alt="Помічники 1"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild6639-6530-4635-a235-633235366233__22-slideb--01.png" alt="Помічники 2"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild3766-3065-4539-a636-656464623330__22-slideb--03.png" alt="Помічники 3"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild3932-3935-4232-b561-663262323265__22-slideb--04.png" alt="Помічники 4"></div>
+        <div class="ms-slide"><img src="../svitla.live/images/tild3261-3937-4332-a531-363235316431__22-slideb--05.png" alt="Помічники 5"></div>
+      </div>
+      <div class="ms-arrows"><button class="ms-arrow ms-prev">&#8249;</button><button class="ms-arrow ms-next">&#8250;</button></div>
+    </div>
+    <div class="ms-thumbs" data-for="s7"></div>
+  </div>
+</div>
+
+<!-- FULL CANVAS (moved here — before videos) -->
+<div class="full-canvas">
+  <img src="../svitla.live/images/tild3131-3735-4066-a561-666539653734__big1680-1.png" alt="Архістратиг — повне полотно, частина 1">
+  <img src="../svitla.live/images/tild6436-3636-4664-b532-316231366539__big1680-2.png" alt="Архістратиг — повне полотно, частина 2">
+  <img src="../svitla.live/images/tild3633-3666-4963-b532-646265623464__big1680-3.png" alt="Архістратиг — повне полотно, частина 3">
+</div>
+
+<!-- YOUTUBE VIDEOS -->
+<section class="videos-section">
+  <h2>Живопис нитками</h2>
+  <p class="videos-sub">Створення дійсності. Робочий процес</p>
+  <div class="yt-grid" style="display:block;margin-bottom:20px">
+    <a href="https://www.youtube.com/watch?v=ACKm41oT2u8" target="_blank" style="display:block;position:relative;border-radius:6px;overflow:hidden;aspect-ratio:16/9">
+      <img src="https://img.youtube.com/vi/ACKm41oT2u8/maxresdefault.jpg" alt="Від ідеї до вишивки" style="width:100%;height:100%;object-fit:cover;display:block">
+      <div class="yt-play"><svg viewBox="0 0 24 24"><polygon points="8,5 20,12 8,19"/></svg></div>
+    </a>
+  </div>
+  <div id="ytSmallGrid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1200px;margin:0 auto">
+    <a href="https://www.youtube.com/watch?v=7By5bhnFdxI" target="_blank" style="display:block;position:relative;border-radius:6px;overflow:hidden">
+      <img src="https://img.youtube.com/vi/7By5bhnFdxI/hqdefault.jpg" alt="Робочий процес 1" style="width:100%;display:block">
+      <div class="yt-play"><svg viewBox="0 0 24 24"><polygon points="8,5 20,12 8,19"/></svg></div>
+    </a>
+    <a href="https://www.youtube.com/watch?v=BlkFKlFzMJc" target="_blank" style="display:block;position:relative;border-radius:6px;overflow:hidden">
+      <img src="https://img.youtube.com/vi/BlkFKlFzMJc/hqdefault.jpg" alt="Робочий процес 2" style="width:100%;display:block">
+      <div class="yt-play"><svg viewBox="0 0 24 24"><polygon points="8,5 20,12 8,19"/></svg></div>
+    </a>
+    <a href="https://www.youtube.com/watch?v=D1g7VxpG01A" target="_blank" style="display:block;position:relative;border-radius:6px;overflow:hidden">
+      <img src="https://img.youtube.com/vi/D1g7VxpG01A/hqdefault.jpg" alt="Робочий процес 3" style="width:100%;display:block">
+      <div class="yt-play"><svg viewBox="0 0 24 24"><polygon points="8,5 20,12 8,19"/></svg></div>
+    </a>
+    <a href="https://www.youtube.com/watch?v=dt4kEscGygY" target="_blank" style="display:block;position:relative;border-radius:6px;overflow:hidden">
+      <img src="https://img.youtube.com/vi/dt4kEscGygY/hqdefault.jpg" alt="Робочий процес 4" style="width:100%;display:block">
+      <div class="yt-play"><svg viewBox="0 0 24 24"><polygon points="8,5 20,12 8,19"/></svg></div>
+    </a>
+    <a href="https://www.youtube.com/watch?v=Qf4n0rQuQNk" target="_blank" style="display:block;position:relative;border-radius:6px;overflow:hidden">
+      <img src="https://img.youtube.com/vi/Qf4n0rQuQNk/hqdefault.jpg" alt="Робочий процес 5" style="width:100%;display:block">
+      <div class="yt-play"><svg viewBox="0 0 24 24"><polygon points="8,5 20,12 8,19"/></svg></div>
+    </a>
+    <a href="https://www.youtube.com/watch?v=CwFpwO6xZzY" target="_blank" style="display:block;position:relative;border-radius:6px;overflow:hidden">
+      <img src="https://img.youtube.com/vi/CwFpwO6xZzY/hqdefault.jpg" alt="Робочий процес 6" style="width:100%;display:block">
+      <div class="yt-play"><svg viewBox="0 0 24 24"><polygon points="8,5 20,12 8,19"/></svg></div>
+    </a>
+  </div>
+</section>
+
+<!-- RELATED -->
+<section class="related">
+  <div class="related-header"><h2 class="related-title">Інші твори...</h2></div>
+  <div class="related-grid">
+    <a href="sarasvati.html" class="related-card">
+      <div class="related-img"><img src="../svitla.live/images/tild6334-3236-4461-a162-636263653036__svitla-sarasvati-cov.png" alt="Сарасваті"></div>
+      <div class="related-info"><p class="related-name">Сарасваті</p><p class="related-descr">Богиня навчання, мудрості і мистецтва</p><span class="related-btn">Дивитись</span></div>
+    </a>
+    <a href="mavka.html" class="related-card">
+      <div class="related-img"><img src="../svitla.live/images/tild3733-3164-4539-a136-636665633833__svitla-mavka-cover-0.png" alt="Мавка"></div>
+      <div class="related-info"><p class="related-name">Мавка</p><p class="related-descr">Дух лісу</p><span class="related-btn">Дивитись</span></div>
+    </a>
+    <a href="meditations.html" class="related-card">
+      <div class="related-img"><img src="../svitla.live/images/tild3430-6566-4639-b533-643233373365__meditations-svitla-c.png" alt="Медитації"></div>
+      <div class="related-info"><p class="related-name">Медитації</p><p class="related-descr">Сім девів</p><span class="related-btn">Дивитись</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="instagram-section">
+  <h2 class="instagram-title">Більше творів у&nbsp;моєму Instagram</h2>
+  <div class="instagram-handle"><a href="https://www.instagram.com/svitla_embroidery/" target="_blank">@svitla_embroidery</a></div>
+  <behold-widget feed-id="pvLVGExLtDYs6ldDH0yc"></behold-widget>
+  <script>(()=>{const s=document.createElement("script");s.type="module";s.src="https://w.behold.so/widget.js";document.head.append(s)})();</script>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <a href="index.html" class="logo-text">SVITLA</a>
+    <ul class="footer-nav"><li><a href="gallery.html">Твори</a></li><li><a href="shop.html">Крамниця</a></li><li><a href="about.html">Знайомство</a></li><li><a href="contacts.html">Контакт</a></li></ul>
+    <div class="footer-right"><div class="footer-social"><a href="https://www.instagram.com/svitla_embroidery/" target="_blank">Instagram</a><a href="mailto:svitlalive@gmail.com">Email</a></div></div>
+  </div>
+  <span class="footer-copy">2026 / Thread Painting Arts by&nbsp;Svitla. &copy; All images courtesy of&nbsp;author</span>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()"><button class="lightbox-close" aria-label="Закрити">&times;</button><img id="lightboxImg" src="" alt=""></div>
+
+<script>
+// Nav scroll
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40));
+
+// Mini-sliders
+document.querySelectorAll('.mini-slider').forEach(slider=>{
+  const id=slider.dataset.slider;
+  const track=slider.querySelector('.ms-track');
+  const slides=track.querySelectorAll('.ms-slide');
+  const thumbsContainer=document.querySelector(`.ms-thumbs[data-for="${id}"]`);
+  let cur=0;
+
+  // Build thumbs
+  slides.forEach((sl,i)=>{
+    const img=document.createElement('img');
+    img.src=sl.querySelector('img').src;
+    if(i===0) img.classList.add('active');
+    img.onclick=()=>go(i);
+    thumbsContainer.appendChild(img);
+  });
+
+  function go(n){
+    cur=Math.max(0,Math.min(n,slides.length-1));
+    track.style.transform=`translateX(-${cur*100}%)`;
+    thumbsContainer.querySelectorAll('img').forEach((t,j)=>t.classList.toggle('active',j===cur));
+    thumbsContainer.children[cur]?.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+  }
+
+  slider.querySelector('.ms-prev').onclick=()=>go(cur-1);
+  slider.querySelector('.ms-next').onclick=()=>go(cur+1);
+
+  // Click slide to lightbox
+  slides.forEach(sl=>{
+    sl.querySelector('img').onclick=()=>openLightbox(sl.querySelector('img').src);
+  });
+});
+
+function openLightbox(src){document.getElementById('lightboxImg').src=src;document.getElementById('lightbox').classList.add('active')}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('active')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
+</script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ray — SVITLA</title>
+<meta name="description" content="Ray — The shifting world. Thread painting inspired by Rlon Wang. Freehand embroidery art, SVITLA.">
+<meta property="og:title" content="Ray — SVITLA">
+<meta property="og:description" content="Ray — The shifting world. Thread painting inspired by Rlon Wang.">
+<meta property="og:image" content="svitla.live/images/tild3062-3232-4265-a532-376233346163__svitla-ray-cover.png">
+<link rel="alternate" hreflang="en" href="ray.html">
+<link rel="alternate" hreflang="uk" href="ua/ray.html">
+<link rel="alternate" hreflang="ru" href="ru/ray.html">
+<link rel="icon" href="favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/artwork.css">
+<style>
+/* Detail images grid (Tilda t827 — 5×2) */
+.masonry-grid { display:grid; grid-template-columns:repeat(5,1fr); gap:12px; max-width:1100px; margin:0 auto; padding:48px 32px 60px; }
+.masonry-grid img { width:100%; aspect-ratio:1/1; object-fit:cover; display:block; border-radius:3px; cursor:pointer; transition:transform .3s; }
+.masonry-grid img:hover { transform:scale(1.02); }
+
+/* 2-col video row (Tilda t1061) */
+.yt-row-2 { display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:1100px; margin:0 auto; padding:0 32px 20px; }
+.yt-row-1 { max-width:1100px; margin:0 auto; padding:0 32px 60px; }
+.yt-row-2 a, .yt-row-1 a { display:block; position:relative; aspect-ratio:16/9; overflow:hidden; border-radius:6px; background:#111; }
+.yt-row-2 a img, .yt-row-1 a img { width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s; }
+.yt-row-2 a:hover img, .yt-row-1 a:hover img { transform:scale(1.04); }
+.yt-play { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:56px; height:56px; background:rgba(200,40,42,0.9); border-radius:50%; display:flex; align-items:center; justify-content:center; transition:background .3s,transform .3s; }
+.yt-row-2 a:hover .yt-play, .yt-row-1 a:hover .yt-play { background:#8b1010; transform:translate(-50%,-50%) scale(1.1); }
+.yt-play svg { width:22px; height:22px; fill:#fff; margin-left:3px; }
+
+/* Section title */
+.section-title { text-align:center; padding:60px 32px 24px; }
+.section-title h2 { font-family:'Cormorant Garamond',serif; font-size:32px; font-weight:600; color:#787373; margin-bottom:6px; }
+.section-title p { font-size:18px; color:#111; }
+
+/* t680 — 1 big + 4 small layout */
+.t680-layout { display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:1100px; margin:0 auto; padding:0 32px 80px; }
+.t680-big { grid-row:1 / 3; }
+.t680-big img { width:100%; height:100%; object-fit:cover; display:block; border-radius:3px; cursor:pointer; }
+.t680-right { display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:20px; }
+.t680-right img { width:100%; height:100%; object-fit:cover; display:block; border-radius:3px; cursor:pointer; }
+
+/* Specs bar */
+.specs-bar { display:flex; justify-content:center; gap:48px; flex-wrap:wrap; padding:24px 32px; max-width:800px; margin:0 auto; border-top:1px solid rgba(42,37,32,0.08); border-bottom:1px solid rgba(42,37,32,0.08); }
+.spec-item { text-align:center; }
+.spec-label { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:#9a9088; margin-bottom:4px; }
+.spec-value { font-size:15px; color:#2a2520; }
+
+/* Mobile */
+@media(max-width:768px){
+  .masonry-grid { grid-template-columns:repeat(2,1fr); padding:24px 16px 32px; }
+  .yt-row-2 { grid-template-columns:1fr; padding:0 16px 16px; }
+  .yt-row-1 { padding:0 16px 40px; }
+  .t680-layout { grid-template-columns:1fr; padding:0 16px 40px; }
+  .t680-big { grid-row:auto; }
+  .section-title { padding:40px 16px 16px; }
+  .specs-bar { gap:20px; padding:20px 16px; }
+}
+</style>
+</head>
+<body>
+<nav class="nav" id="nav">
+  <a href="index.html" class="logo-text">SVITLA</a>
+  <ul class="nav-center">
+    <li><a href="gallery.html" class="active">Works</a></li>
+    <li><a href="shop.html">Shop</a></li>
+    <li><a href="about.html">About</a></li>
+    <li><a href="contacts.html">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-lang">
+      <a href="ray.html" class="active">EN</a>
+      <a href="ua/ray.html">УКР</a>
+      <a href="ru/ray.html">RU</a>
+    </div>
+    <a href="https://www.instagram.com/svitla_embroidery/" target="_blank" class="nav-instagram" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/></svg>
+    </a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <img class="hero-img" src="svitla.live/images/tild3062-3232-4265-a532-376233346163__svitla-ray-cover.png" alt="Ray — thread painting SVITLA">
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1 class="hero-title" style="text-transform:none">Ray</h1>
+    <p class="hero-sub">The shifting world</p>
+  </div>
+</section>
+
+<!-- SPECS -->
+<div class="specs-bar">
+  <div class="spec-item"><p class="spec-label">Technique</p><p class="spec-value">Thread Painting</p></div>
+  <div class="spec-item"><p class="spec-label">Type</p><p class="spec-value">Freehand embroidery</p></div>
+  <div class="spec-item"><p class="spec-label">Series</p><p class="spec-value">Fantastic Creatures</p></div>
+  <div class="spec-item"><p class="spec-label">Subject</p><p class="spec-value">Inspired by Rlon Wang</p></div>
+</div>
+
+<!-- INTRO -->
+<div class="intro">
+  <p>Of all my works, this is the only one that wasn't based on my own subject. I remember seeing it and immediately knowing — this is me. By the next day, the fabric was stretched and I'd begun stitching the first square...</p>
+  <br>
+  <p>It is me — because every single one of my works, each one, is a self-portrait. Who am I in this piece? Everyone. Every detail. Every stitch. It seized me instantly and didn't let go for six months, until I finished.</p>
+  <br>
+  <p>This shamanic piece took me across the border of myself: from one version of me — to a completely different one. And in the end, it led me through a trial I would never have honestly agreed to before, because I couldn't even imagine that such things were possible. That's a separate story, one I may tell someday.</p>
+  <br>
+  <p>The subject turned out to be a wonderful work by Chinese artist Rlon Wang (王荣亮). It's a piece in the ukiyo-e style: a picture of the ever-shifting world.</p>
+</div>
+
+<!-- FULL IMAGE -->
+<section class="full-img-section" style="background:#063452;padding:75px 48px">
+  <img src="svitla.live/images/tild6239-3139-4435-b032-323131366531__svitla-ray-main.png" alt="Ray — full painting">
+</section>
+
+<!-- MASONRY GALLERY (Tilda t827 layout — 10 images) -->
+<div class="masonry-grid">
+  <img src="svitla.live/images/tild3563-3133-4161-a135-376134376533__svitla-ray-parts-02.png" alt="Ray Detail 1" onclick="openLightbox(this.src)">
+  <img src="svitla.live/images/tild6637-3663-4630-b136-646132666432__svitla-ray-parts-01.png" alt="Ray Detail 2" onclick="openLightbox(this.src)">
+  <img src="svitla.live/images/tild3964-6366-4637-b666-306130613031__svitla-ray-parts-03.png" alt="Ray Detail 3" onclick="openLightbox(this.src)">
+  <img src="svitla.live/images/tild3365-3037-4936-b738-383331653432__svitla-ray-parts-06.png" alt="Ray Detail 4" onclick="openLightbox(this.src)">
+  <img src="svitla.live/images/tild6461-6337-4166-a139-363433346162__svitla-ray-parts-07.png" alt="Ray Detail 5" onclick="openLightbox(this.src)">
+  <img src="svitla.live/images/tild3866-3163-4239-b330-656636326130__svitla-ray-parts-08.png" alt="Ray Detail 6" onclick="openLightbox(this.src)">
+  <img src="svitla.live/images/tild3737-3137-4639-b737-343331343166__svitla-ray-parts-09.png" alt="Ray Detail 7" onclick="openLightbox(this.src)">
+  <img src="svitla.live/images/tild3362-6434-4534-b239-356539666264__svitla-ray-parts-11.png" alt="Ray Detail 8" onclick="openLightbox(this.src)">
+  <img src="svitla.live/images/tild3966-3935-4037-b165-616534646639__svitla-ray-parts-12.png" alt="Ray Detail 9" onclick="openLightbox(this.src)">
+  <img src="svitla.live/images/tild3362-3630-4862-a630-356237613034__svitla-ray-parts-13.png" alt="Ray Detail 10" onclick="openLightbox(this.src)">
+</div>
+
+<!-- SECTION: Thread Painting -->
+<div class="section-title">
+  <h2>Thread Painting</h2>
+  <p>Creating reality. Working process</p>
+</div>
+
+<!-- 2 videos side by side (Tilda t1061) -->
+<div class="yt-row-2">
+  <a href="https://www.youtube.com/watch?v=KiaL4mTgWIw" target="_blank">
+    <img src="https://img.youtube.com/vi/KiaL4mTgWIw/hqdefault.jpg" alt="Process 1">
+    <div class="yt-play"><svg viewBox="0 0 24 24"><polygon points="8,5 20,12 8,19"/></svg></div>
+  </a>
+  <a href="https://www.youtube.com/shorts/ygcWzKrQQMA" target="_blank">
+    <img src="https://img.youtube.com/vi/ygcWzKrQQMA/hqdefault.jpg" alt="Process 2">
+    <div class="yt-play"><svg viewBox="0 0 24 24"><polygon points="8,5 20,12 8,19"/></svg></div>
+  </a>
+</div>
+
+<!-- 1 large video -->
+<div class="yt-row-1">
+  <a href="https://www.youtube.com/watch?v=-88iCM-AC-M" target="_blank">
+    <img src="https://img.youtube.com/vi/-88iCM-AC-M/hqdefault.jpg" alt="Process 3">
+    <div class="yt-play"><svg viewBox="0 0 24 24"><polygon points="8,5 20,12 8,19"/></svg></div>
+  </a>
+</div>
+
+<!-- SECTION: Master of Creating Reality -->
+<div class="section-title">
+  <h2>The master of creating reality</h2>
+  <p>Freehand embroidery art</p>
+</div>
+
+<!-- t680 layout: 1 big + 4 small -->
+<div class="t680-layout">
+  <div class="t680-big">
+    <img src="svitla.live/images/tild6437-3836-4762-a332-646230313531__svitla-ray-process-0.png" alt="Embroidery process" onclick="openLightbox(this.src)">
+  </div>
+  <div class="t680-right">
+    <img src="svitla.live/images/tild6632-6233-4363-a539-313131633233__svitla-ray-process-0.png" alt="Process 1" onclick="openLightbox(this.src)">
+    <img src="svitla.live/images/tild3762-6165-4635-a366-373531613765__svitla-ray-process-0.png" alt="Process 2" onclick="openLightbox(this.src)">
+    <img src="svitla.live/images/tild3532-3431-4965-b131-626665646430__svitla-ray-process-0.png" alt="Process 3" onclick="openLightbox(this.src)">
+    <img src="svitla.live/images/tild6464-3030-4164-b034-626165646263__svitla-ray-process-0.png" alt="Process 4" onclick="openLightbox(this.src)">
+  </div>
+</div>
+
+<!-- RELATED -->
+<section class="related">
+  <div class="related-header"><h2 class="related-title">More dragons...</h2></div>
+  <div class="related-grid">
+    <a href="dragoneye.html" class="related-card">
+      <div class="related-img"><img src="svitla.live/images/tild6239-3262-4930-b265-343139366330__dragons-svitla-04.png" alt="Young Dragon"></div>
+      <div class="related-info"><p class="related-name">Young Dragon</p><p class="related-descr">From the «Fantastic Creatures» series</p><span class="related-btn">View</span></div>
+    </a>
+    <a href="dragon-cameron.html" class="related-card">
+      <div class="related-img"><img src="svitla.live/images/tild3237-3761-4533-b938-376538303665__dragons-svitla-01.png" alt="Dragon. Cameron"></div>
+      <div class="related-info"><p class="related-name">Dragon. Cameron</p><p class="related-descr">From the «Fantastic Creatures» series</p><span class="related-btn">View</span></div>
+    </a>
+    <a href="dragon-kusanagi.html" class="related-card">
+      <div class="related-img"><img src="svitla.live/images/tild3834-3034-4135-a633-643938343837__dragons-svitla-02.png" alt="Dragon. Kusanagi"></div>
+      <div class="related-info"><p class="related-name">Dragon. Kusanagi</p><p class="related-descr">From the «Fantastic Creatures» series</p><span class="related-btn">View</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- INSTAGRAM -->
+<section class="instagram-section">
+  <h2 class="instagram-title">More works on my&nbsp;Instagram</h2>
+  <div class="instagram-handle"><a href="https://www.instagram.com/svitla_embroidery/" target="_blank">@svitla_embroidery</a></div>
+  <behold-widget feed-id="pvLVGExLtDYs6ldDH0yc"></behold-widget>
+  <script>(()=>{const s=document.createElement("script");s.type="module";s.src="https://w.behold.so/widget.js";document.head.append(s)})()</script>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <a href="index.html" class="logo-text">SVITLA</a>
+    <ul class="footer-nav"><li><a href="gallery.html">Works</a></li><li><a href="shop.html">Shop</a></li><li><a href="about.html">About</a></li><li><a href="contacts.html">Contact</a></li></ul>
+    <div class="footer-right"><div class="footer-social"><a href="https://www.instagram.com/svitla_embroidery/" target="_blank">Instagram</a><a href="mailto:svitlalive@gmail.com">Email</a></div></div>
+  </div>
+  <span class="footer-copy">2026 / Thread Painting Arts by&nbsp;Svitla. &copy; All images courtesy of&nbsp;author</span>
+</footer>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()"><button class="lightbox-close" aria-label="Close">&times;</button><img id="lightboxImg" src="" alt=""></div>
+<script>
+const nav=document.getElementById('nav');window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40));
+function openLightbox(src){document.getElementById('lightboxImg').src=src;document.getElementById('lightbox').classList.add('active')}
+function closeLightbox(){document.getElementById('lightbox').classList.remove('active')}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox()});
+</script>
+</body>
+</html>

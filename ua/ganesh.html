@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ганеша — SVITLA</title>
+<meta name="description" content="Ганеша — Той, хто усуває перешкоди. Живопис нитками, SVITLA.">
+<link rel="icon" href="../favicon.ico">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#faf8f5;--bg2:#f3efe9;--linen:#ede8df;--red:#c8282a;--red-dark:#8b1010;--text:#2a2520;--text-md:#5a534a;--text-lt:#9a9088;--border:rgba(200,40,42,0.12);--border-lt:rgba(42,37,32,0.08)}
+html{scroll-behavior:smooth}body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;font-weight:300;overflow-x:hidden}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg2)}::-webkit-scrollbar-thumb{background:var(--red);border-radius:2px}
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:24px 64px;background:rgba(250,248,245,0.94);backdrop-filter:blur(16px);border-bottom:1px solid var(--border-lt);transition:padding 0.3s}
+.nav.scrolled{padding:16px 64px}
+.nav-center{display:flex;gap:48px;list-style:none}
+.nav-center a{font-size:11px;font-weight:400;letter-spacing:2px;text-transform:uppercase;color:var(--text-md);text-decoration:none;transition:color 0.25s;position:relative;padding-bottom:4px}
+.nav-center a::after{content:'';position:absolute;bottom:0;left:0;width:0;height:1px;background:var(--red);transition:width 0.3s ease}
+.nav-center a:hover,.nav-center a.active{color:var(--red)}.nav-center a.active::after,.nav-center a:hover::after{width:100%}
+.nav-right{display:flex;align-items:center;gap:24px}.nav-lang{display:flex;gap:8px}
+.nav-lang a{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-lt);text-decoration:none;transition:color 0.2s;padding:4px 6px}
+.nav-lang a.active,.nav-lang a:hover{color:var(--red)}
+.nav-instagram{display:flex;align-items:center;color:var(--text-md);text-decoration:none;transition:color 0.2s}
+.nav-instagram:hover{color:var(--red)}.nav-instagram svg{width:16px;height:16px}
+.nav-logo-text{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;letter-spacing:4px;color:var(--text);text-decoration:none}
+
+/* HERO */
+.work-hero{position:relative;width:100%;height:70vh;min-height:480px;overflow:hidden}
+.work-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.work-hero-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(17,17,17,0.45)0%,rgba(17,17,17,0.60)60%,rgba(17,17,17,0.75)100%)}
+.work-hero-content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 40px 0}
+.work-hero-title{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,8vw,96px);font-weight:600;letter-spacing:8px;text-transform:uppercase;color:#fff;opacity:0.95;margin-bottom:16px;text-shadow:0 2px 24px rgba(0,0,0,0.4);animation:heroFadeUp 0.9s ease 0.1s both}
+.work-hero-sub{font-family:'Cormorant Garamond',serif;font-size:clamp(18px,2.5vw,26px);font-weight:300;font-style:italic;letter-spacing:3px;color:rgba(255,255,255,0.80);animation:heroFadeUp 0.9s ease 0.3s both}
+@keyframes heroFadeUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+
+/* BODY */
+.work-body{max-width:780px;margin:0 auto;padding:72px 40px 0}
+.work-body-text{font-size:16px;line-height:1.9;color:var(--text-md);margin-bottom:48px}
+.work-body-text p{margin-bottom:20px}
+.work-body-text a{color:var(--red);text-decoration:none;border-bottom:1px solid var(--red)}
+.spec-label{font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--text-lt);margin-bottom:6px}
+.spec-value{font-size:15px;color:var(--text)}
+.work-specs{display:flex;justify-content:space-between;gap:20px;margin-bottom:48px}
+.work-cta-group{display:flex;justify-content:center;gap:16px;margin-bottom:48px}
+.btn-primary{display:inline-flex;align-items:center;padding:15px 44px;background:var(--red);color:#faf8f5;font-size:11px;letter-spacing:3px;text-transform:uppercase;font-weight:400;text-decoration:none;transition:background 0.3s,transform 0.3s}
+.btn-primary:hover{background:var(--red-dark);transform:translateY(-2px)}
+.btn-ghost{display:inline-flex;align-items:center;padding:15px 44px;background:transparent;color:var(--text);font-size:11px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;border:1px solid var(--border-lt);transition:border-color 0.3s,color 0.3s}
+.btn-ghost:hover{border-color:var(--red);color:var(--red)}
+
+/* FULL PAINTING */
+.full-painting{padding:75px 0;background:#ebebdd}
+.full-painting img{display:block;width:100%;max-width:1200px;margin:0 auto}
+
+/* SLIDER GALLERY */
+.slider-section{padding:60px 64px 80px;background:var(--bg)}
+.slider-section-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;text-align:center;margin-bottom:12px;color:var(--text-lt)}
+.slider-section-sub{font-size:10px;letter-spacing:3px;text-transform:uppercase;text-align:center;color:var(--text-lt);margin-bottom:40px}
+.slider-outer{display:flex;align-items:center;gap:16px;max-width:1100px;margin:0 auto}
+.slider-wrap{position:relative;flex:1;overflow:hidden}
+.slider-track{display:flex;transition:transform 0.4s ease}
+.slider-track img{min-width:100%;max-width:100%;height:auto;display:block;cursor:pointer}
+.slider-arrow{width:48px;height:48px;background:transparent;border:1px solid var(--border-lt);cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:border-color 0.2s}
+.slider-arrow:hover{border-color:var(--text)}
+.slider-arrow svg{width:20px;height:20px}
+.slider-dots{display:flex;justify-content:center;gap:8px;margin-top:20px}
+.slider-dots button{width:8px;height:8px;border-radius:50%;border:1px solid var(--text-lt);background:transparent;cursor:pointer;padding:0;transition:background 0.2s}
+.slider-dots button.active{background:var(--text)}
+
+/* DETAIL THUMBS */
+.detail-thumbs{padding:0 64px 80px;background:var(--bg)}
+.detail-thumbs-grid{display:flex;gap:12px;max-width:1000px;margin:0 auto;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.detail-thumbs-grid::-webkit-scrollbar{display:none}
+.detail-thumbs-grid img{height:160px;width:auto;flex-shrink:0;cursor:pointer;scroll-snap-align:start;transition:opacity 0.2s}
+.detail-thumbs-grid img:hover{opacity:0.8}
+
+/* YOUTUBE BANNER */
+.yt-banner{padding:80px 64px;border-top:1px solid var(--border-lt);background:var(--bg2)}
+.yt-banner-inner{max-width:720px;margin:0 auto}
+.yt-banner-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:32px}
+.yt-banner-title{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300}
+.yt-thumb-wrap{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:#111}
+.yt-thumb-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 0.4s}
+.yt-thumb-wrap:hover img{transform:scale(1.03)}
+.yt-play{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:72px;height:72px;background:rgba(200,40,42,0.9);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:background 0.3s}
+.yt-thumb-wrap:hover .yt-play{background:var(--red-dark)}
+.yt-play svg{width:28px;height:28px;fill:#fff;margin-left:4px}
+
+/* RELATED */
+.related{padding:80px 64px 100px;border-top:1px solid var(--border-lt)}
+.related-header{text-align:center;margin-bottom:64px}
+.related-title{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--text-lt)}
+.related-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:960px;margin:0 auto}
+.related-card{text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform 0.4s;overflow:hidden;background:var(--linen)}
+.related-card:hover{transform:translateY(-4px)}
+.related-img{position:relative;padding-bottom:100%;overflow:hidden}
+.related-img img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;transition:transform 0.5s}
+.related-card:hover .related-img img{transform:scale(1.05)}
+.related-info{padding:16px;text-align:center;display:flex;flex-direction:column;flex:1;justify-content:space-between}
+.related-name{font-family:'Cormorant Garamond',serif;font-size:22px;color:var(--text-lt);margin-bottom:4px}
+.related-descr{font-size:13px;line-height:1.6;color:var(--text-md);margin-bottom:12px;flex:1}
+.related-btn{display:inline-block;padding:10px 32px;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#fff;background:var(--text-lt);border:2px solid var(--text-lt);text-decoration:none;transition:all 0.2s;align-self:center}
+.related-btn:hover{background:#fff;color:var(--text-lt)}
+
+/* INSTAGRAM */
+.instagram-section{padding:60px 64px;border-top:1px solid var(--border-lt);background:var(--bg)}
+.instagram-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:300;text-align:center;color:var(--text-lt);margin-bottom:8px}
+.instagram-handle{text-align:center;margin-bottom:40px}
+.instagram-handle a{font-size:14px;color:var(--text-lt);text-decoration:none;transition:color 0.2s}
+.instagram-handle a:hover{color:var(--red)}
+
+/* FOOTER */
+footer{padding:48px 64px 24px;border-top:1px solid var(--border-lt);background:var(--bg)}
+.footer-top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:32px;margin-bottom:32px}
+.footer-nav{display:flex;gap:32px;list-style:none;justify-content:center}
+.footer-nav a{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-lt);text-decoration:none;transition:color 0.2s}
+.footer-nav a:hover{color:var(--red)}
+.footer-right{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+.footer-social{display:flex;gap:20px}
+.footer-social a{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:var(--text-lt);text-decoration:none;transition:color 0.2s}
+.footer-social a:hover{color:var(--red)}
+.footer-copy{display:block;text-align:center;padding-top:24px;border-top:1px solid var(--border-lt);font-size:10px;letter-spacing:1px;color:var(--text-lt);opacity:0.6}
+
+/* LIGHTBOX */
+.lightbox{display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.92);align-items:center;justify-content:center}
+.lightbox.active{display:flex}
+.lightbox img{max-width:90vw;max-height:90vh;object-fit:contain}
+.lightbox-close{position:absolute;top:24px;right:32px;background:none;border:none;color:#fff;font-size:36px;cursor:pointer;z-index:10000}
+
+@media(max-width:900px){
+  .nav{padding:20px 24px}.nav-center{display:none}
+  .work-hero{height:55vh;min-height:360px}
+  .work-body{padding:48px 24px 0}
+  .work-specs{flex-direction:column;gap:16px}
+  .work-cta-group{flex-direction:column}
+  .slider-section{padding:40px 24px 60px}
+  .detail-thumbs{padding:0 24px 60px}
+  .detail-thumbs-grid img{height:100px}
+  .yt-banner{padding:48px 24px}
+  .related{padding:48px 24px}.related-grid{grid-template-columns:1fr}
+  .instagram-section{padding:40px 24px}
+  footer{padding:40px 24px}.footer-top{grid-template-columns:1fr;text-align:center}.footer-right{align-items:center}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="index.html" class="nav-logo-text">SVITLA</a>
+  <ul class="nav-center">
+    <li><a href="gallery.html" class="active">Твори</a></li>
+    <li><a href="shop.html">Крамниця</a></li>
+    <li><a href="about.html">Знайомство</a></li>
+    <li><a href="contacts.html">Контакт</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="nav-lang">
+      <a href="../ganesh.html">EN</a>
+      <a href="ganesh.html" class="active">УКР</a>
+      <a href="../ru/ganesh.html">RU</a>
+    </div>
+    <a href="https://www.instagram.com/svitla_embroidery/" target="_blank" class="nav-instagram" aria-label="Instagram">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/></svg>
+    </a>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="work-hero">
+  <img class="work-hero-img" src="../svitla.live/images/tild3163-3333-4935-b131-636132386137__ganesh-g-svitla_embr.png" alt="Ганеша — живопис нитками SVITLA">
+  <div class="work-hero-overlay"></div>
+  <div class="work-hero-content">
+    <h1 class="work-hero-title">Ганеша</h1>
+    <p class="work-hero-sub">Той, хто усуває перешкоди</p>
+  </div>
+</section>
+
+<!-- ===== TEXT ===== -->
+<div class="work-body">
+  <div class="work-specs">
+    <div><p class="spec-label">Техніка</p><p class="spec-value">Живопис нитками</p></div>
+    <div><p class="spec-label">Тип</p><p class="spec-value">Авторська гладь</p></div>
+    <div><p class="spec-label">Серія</p><p class="spec-value">За&nbsp;мотивами Вед</p></div>
+    <div><p class="spec-label">Розмір</p><p class="spec-value">32×26 cm</p></div>
+  </div>
+  <div class="work-body-text">
+    <p>Ганеша, або <a href="ganapati.html">Ганапаті</a>&nbsp;— один з&nbsp;найбільш відомих індійських богів, але багато хто вважає, що він&nbsp;— це щось на&nbsp;зразок кумедного слоника, який полюбляє солодке та&nbsp;дарує достаток. Але Ганеша&nbsp;— не&nbsp;слон, а&nbsp;все ж&nbsp;таки син Бога, точніше&nbsp;— син Шиви та&nbsp;Парваті, його коханої дружини.</p>
+    <p>Існує декілька версій, як Ганеша отримав той вигляд, в&nbsp;якому його знає більшість з&nbsp;нас. Оскільки Шива мав нелюдське походження (якша сварупа), Парваті не&nbsp;могла мати від нього дітей. Тому, доведена до&nbsp;відчаю, вона взяла сандалову пасту, яка була на&nbsp;її тілі, змішала її з&nbsp;місцевим грунтом, зробила з&nbsp;отриманої субстанції дитину та&nbsp;вдихнула в&nbsp;неї життя. І&nbsp;ось за&nbsp;першою з&nbsp;версій, Парваті первісно зробила Ганешу саме з&nbsp;головою слона. За&nbsp;другою версією, голову йому відтяв сам Шива, котрий повернувся додому і&nbsp;зіткнувся на&nbsp;вході із надзвичайно гарним хлопчиком, який категорично не&nbsp;пускав його до&nbsp;оселі, бо&nbsp;мати наказала йому не&nbsp;пускати чужинців, а&nbsp;свого батька він ніколи до&nbsp;цього не&nbsp;бачив. Третя версія розповідає, що Ганеша втратив свою голову внаслідок погляду Шані (Сатурна), який разом із другими девами прибув привітати батьків з&nbsp;народженням сина. І&nbsp;у&nbsp;другому, і&nbsp;у&nbsp;третьому випадку через розпач дружини Шива був вимушений шукати когось, хто буде згоден віддати свою голову його божественному синові, и&nbsp;чи то&nbsp;був слон, чи ган (істота зі&nbsp;світи Шиви, що часто мала вигляд тварини), але у&nbsp;результаті Ганеша отримав той вигляд, в&nbsp;якому ми&nbsp;його знаємо зараз.</p>
+    <p>Ганеша&nbsp;— неймовірна божественна особистість, яка керує нашими почуттями, а&nbsp;також усуває будь-які перешкоди та&nbsp;вплив негативних істот. За&nbsp;благословенням свого батька, він&nbsp;— той, до&nbsp;кого звертаються на&nbsp;початку будь-яких справ чи перед духовними практиками. Його очі завжди посміхаються, але той, хто уважно придивиться, побачить у&nbsp;них усі сяючі зірки Всесвіту, а&nbsp;також нескінченну мудрість. Коли зустрінете його наступного разу, пригадайте, хто він є&nbsp;насправді, і&nbsp;нехай його благословення буде завжди із вами.</p>
+  </div>
+  <div class="work-cta-group">
+    <a href="contacts.html" class="btn-primary">Написати мені</a>
+    <a href="gallery.html" class="btn-ghost">← Галерея</a>
+  </div>
+</div>
+
+<!-- ===== FULL PAINTING ===== -->
+<section class="full-painting">
+  <img src="../svitla.live/images/tild3431-3736-4334-b566-666266306336__ganesh-svitla_embroi.png" alt="Ганеша — повна картина, живопис нитками SVITLA">
+</section>
+
+<!-- ===== SLIDER GALLERY ===== -->
+<section class="slider-section">
+  <p class="slider-section-title">Майстер створення реальності</p>
+  <p class="slider-section-sub">Авторська вишивка гладдю</p>
+  <div class="slider-outer">
+    <button class="slider-arrow" onclick="slideGallery(-1)" aria-label="Попередній слайд">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="1.5"><polyline points="15,4 7,12 15,20"/></svg>
+    </button>
+    <div class="slider-wrap">
+      <div class="slider-track" id="sliderTrack">
+        <img src="../svitla.live/images/tild3166-3936-4936-b263-396263336234__ganesh-g-svitla_embr.png" alt="Ганеша — слайд 1" onclick="openLightbox(this.src)">
+        <img src="../svitla.live/images/tild6565-3130-4937-b135-393563386534__ganesh-g-svitla_embr.png" alt="Ганеша — слайд 2" onclick="openLightbox(this.src)">
+        <img src="../svitla.live/images/tild6131-3065-4933-a230-356537393630__ganesh-g-svitla_embr.png" alt="Ганеша — слайд 3" onclick="openLightbox(this.src)">
+        <img src="../svitla.live/images/tild6263-3036-4938-b764-663666353339__ganesh-g-svitla_embr.png" alt="Ганеша — слайд 4" onclick="openLightbox(this.src)">
+        <img src="../svitla.live/images/tild6633-6662-4136-a564-613035313238__ganesh-g-svitla_embr.png" alt="Ганеша — слайд 5" onclick="openLightbox(this.src)">
+        <img src="../svitla.live/images/tild3233-3166-4535-a537-653437373634__ganesh-g-svitla_embr.png" alt="Ганеша — слайд 6" onclick="openLightbox(this.src)">
+      </div>
+    </div>
+    <button class="slider-arrow" onclick="slideGallery(1)" aria-label="Наступний слайд">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#222" stroke-width="1.5"><polyline points="9,4 17,12 9,20"/></svg>
+    </button>
+  </div>
+  <div class="slider-dots" id="sliderDots"></div>
+</section>
+
+<!-- ===== DETAIL THUMBNAILS ===== -->
+<section class="detail-thumbs">
+  <div class="detail-thumbs-grid">
+    <img src="../svitla.live/images/tild3731-6665-4135-b630-326131653362__ganesh-v-svitla_embr.png" alt="Деталь 1" onclick="openLightbox(this.src)">
+    <img src="../svitla.live/images/tild6437-6162-4339-b763-316631323461__ganesh-v-svitla_embr.png" alt="Деталь 2" onclick="openLightbox(this.src)">
+    <img src="../svitla.live/images/tild3838-6334-4234-a335-366462646636__ganesh-v-svitla_embr.png" alt="Деталь 3" onclick="openLightbox(this.src)">
+    <img src="../svitla.live/images/tild6138-3239-4462-b665-663865333136__ganesh-v-svitla_embr.png" alt="Деталь 4" onclick="openLightbox(this.src)">
+    <img src="../svitla.live/images/tild6636-6463-4161-b861-623539616638__ganesh-v-svitla_embr.png" alt="Деталь 5" onclick="openLightbox(this.src)">
+    <img src="../svitla.live/images/tild3236-3039-4232-b232-616135306433__ganesh-v-svitla_embr.png" alt="Деталь 6" onclick="openLightbox(this.src)">
+    <img src="../svitla.live/images/tild3463-3161-4230-a565-643762323137__ganesh-v-svitla_embr.png" alt="Деталь 7" onclick="openLightbox(this.src)">
+    <img src="../svitla.live/images/tild6633-6330-4565-b039-386137326166__ganesh-v-svitla_embr.png" alt="Деталь 8" onclick="openLightbox(this.src)">
+  </div>
+</section>
+
+<!-- ===== YOUTUBE ===== -->
+<section class="yt-banner">
+  <div class="yt-banner-inner">
+    <div class="yt-banner-header">
+      <h2 class="yt-banner-title">Процес створення</h2>
+      <a href="https://www.youtube.com/@svitla_embroidery" target="_blank" class="btn-primary">YouTube канал</a>
+    </div>
+    <a href="https://www.youtube.com/watch?v=T2LpwHTrihk" target="_blank" class="yt-thumb-wrap" aria-label="Дивитись відео на YouTube">
+      <img src="https://img.youtube.com/vi/T2LpwHTrihk/maxresdefault.jpg" alt="Ганеша — процес створення, живопис нитками">
+      <div class="yt-play">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><polygon points="8,5 20,12 8,19"/></svg>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ===== RELATED WORKS ===== -->
+<section class="related">
+  <div class="related-header">
+    <h2 class="related-title">Ще із серії «За мотивами Вед»...</h2>
+  </div>
+  <div class="related-grid">
+    <a href="maruti.html" class="related-card">
+      <div class="related-img"><img src="../svitla.live/images/tild3331-6134-4830-a564-333538366662__svitla-veda-02.png" alt="Маруті"></div>
+      <div class="related-info">
+        <p class="related-name">Маруті</p>
+        <p class="related-descr">Варіанти стародавньої історії.<br>Із серії «За мотивами Вед»...</p>
+        <span class="related-btn">Дивитись</span>
+      </div>
+    </a>
+    <a href="sarasvati.html" class="related-card">
+      <div class="related-img"><img src="../svitla.live/images/tild3633-3839-4263-b663-313536323637__svitla-sarasvati-160.png" alt="Сарасваті"></div>
+      <div class="related-info">
+        <p class="related-name">Сарасваті</p>
+        <p class="related-descr">Варіанти стародавньої історії.<br>Із серії «За мотивами Вед»...</p>
+        <span class="related-btn">Дивитись</span>
+      </div>
+    </a>
+    <a href="ganapati.html" class="related-card">
+      <div class="related-img"><img src="../svitla.live/images/tild3736-3261-4162-a661-393764373461__svitla-veda-04.png" alt="Ганапаті"></div>
+      <div class="related-info">
+        <p class="related-name">Ганапаті</p>
+        <p class="related-descr">Iз серії «За мотивами Вед»...</p>
+        <span class="related-btn">Дивитись</span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ===== INSTAGRAM ===== -->
+<section class="instagram-section">
+  <h2 class="instagram-title">Більше творів у моєму Instagram</h2>
+  <div class="instagram-handle"><a href="https://www.instagram.com/svitla_embroidery/" target="_blank">@svitla_embroidery</a></div>
+  <behold-widget feed-id="pvLVGExLtDYs6ldDH0yc"></behold-widget>
+  <script>
+    (()=>{const d=document,s=d.createElement("script");s.type="module";s.src="https://w.behold.so/widget.js";d.head.append(s);})();
+  </script>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="footer-top">
+    <a href="index.html" class="nav-logo-text">SVITLA</a>
+    <ul class="footer-nav">
+      <li><a href="gallery.html">Твори</a></li>
+      <li><a href="shop.html">Крамниця</a></li>
+      <li><a href="about.html">Знайомство</a></li>
+      <li><a href="contacts.html">Контакт</a></li>
+    </ul>
+    <div class="footer-right">
+      <div class="footer-social">
+        <a href="https://www.instagram.com/svitla_embroidery/" target="_blank">Instagram</a>
+        <a href="mailto:svitlalive@gmail.com">Email</a>
+      </div>
+    </div>
+  </div>
+  <span class="footer-copy">2026 / Thread Painting Arts by&nbsp;Svitla. &copy; All images courtesy of&nbsp;author</span>
+</footer>
+
+<!-- ===== LIGHTBOX ===== -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+  <button class="lightbox-close" aria-label="Закрити">&times;</button>
+  <img id="lightboxImg" src="" alt="Збільшене зображення">
+</div>
+
+<script>
+// Nav scroll
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',window.scrollY>40));
+
+// Slider
+let currentSlide=0;
+const track=document.getElementById('sliderTrack');
+const slides=track.querySelectorAll('img');
+const totalSlides=slides.length;
+const dotsWrap=document.getElementById('sliderDots');
+
+// Create dots
+for(let i=0;i<totalSlides;i++){
+  const dot=document.createElement('button');
+  dot.setAttribute('aria-label','Слайд '+(i+1));
+  if(i===0) dot.classList.add('active');
+  dot.addEventListener('click',()=>{currentSlide=i;updateSlider();});
+  dotsWrap.appendChild(dot);
+}
+function slideGallery(dir){
+  currentSlide=(currentSlide+dir+totalSlides)%totalSlides;
+  updateSlider();
+}
+function updateSlider(){
+  track.style.transform='translateX(-'+currentSlide*100+'%)';
+  dotsWrap.querySelectorAll('button').forEach((d,i)=>d.classList.toggle('active',i===currentSlide));
+}
+
+// Lightbox
+function openLightbox(src){
+  const lb=document.getElementById('lightbox');
+  document.getElementById('lightboxImg').src=src;
+  lb.classList.add('active');
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('active');
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLightbox();});
+</script>
+</body>
+</html>
